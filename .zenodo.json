@@ -1,0 +1,41 @@
+{
+  "title": "Pólya's Conjecture for Dirichlet and Neumann Eigenvalues of All Three-Dimensional Spheroids",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "email": "qianpeng@student.unimelb.edu.au",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>We prove Pólya's conjecture for the Dirichlet and Neumann Laplacians on every three-dimensional ellipsoid of revolution, including the ball. For semiaxes A ≥ B ≥ C &gt; 0 with A = B or B = C, the Dirichlet eigenvalues satisfy λ<sub>k</sub> ≥ (9πk/(2ABC))<sup>2/3</sup> for k ≥ 1 and the Neumann eigenvalues satisfy μ<sub>k</sub> ≤ (9πk/(2ABC))<sup>2/3</sup> for k ≥ 0, with multiplicities and μ<sub>0</sub> = 0.</p><p>Separation at fixed frequency gives an angular action and a radial action whose enclosed area is a meridian integral. An exact lifted phase identity relates the angular index to the limiting radial phase. In the prolate case a one-sided variation bound controls horizontal summation without a convexity assumption. In the oblate case opposite parities are paired on one branch, and the phase improvement on the other branch is restricted to rows selected by the action. Integer and rational comparisons close the bounded parameter ranges and give uniform estimates under dilation.</p>",
+  "publication_date": "2026-12-17",
+  "version": "1.0.0",
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "Pólya's conjecture",
+    "spectral geometry",
+    "Dirichlet eigenvalues",
+    "Neumann eigenvalues",
+    "spheroids",
+    "Sturm–Liouville theory",
+    "computer-assisted proof"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/polya-conjecture-3d-spheroids-dirichlet-neumann",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript and its accompanying verification code using this record."
+type: software
+title: "Pólya's Conjecture for Dirichlet and Neumann Eigenvalues of All Three-Dimensional Spheroids"
+authors:
+  - given-names: Peiwei
+    family-names: Wu
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - given-names: Qian
+    family-names: Peng
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+contact:
+  - given-names: Qian
+    family-names: Peng
+    email: qianpeng@student.unimelb.edu.au
+version: "1.0.0"
+date-released: 2026-12-17
+license: MIT
+repository-code: "https://github.com/zxcipo753/polya-conjecture-3d-spheroids-dirichlet-neumann"
+preferred-citation:
+  type: unpublished
+  status: preprint
+  title: "Pólya's Conjecture for Dirichlet and Neumann Eigenvalues of All Three-Dimensional Spheroids"
+  authors:
+    - given-names: Peiwei
+      family-names: Wu
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - given-names: Qian
+      family-names: Peng
+      email: qianpeng@student.unimelb.edu.au
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+  year: 2026
+  date-released: 2026-12-17
+  url: "https://github.com/zxcipo753/polya-conjecture-3d-spheroids-dirichlet-neumann"
+abstract: >-
+  The manuscript proves Pólya's inequalities for every Dirichlet and Neumann
+  eigenvalue of each three-dimensional spheroid. The accompanying integer and
+  rational certificates verify phase enclosures, row sums, finite-dimensional
+  index comparisons and uniform bounds under dilation.
+keywords:
+  - Pólya's conjecture
+  - spectral geometry
+  - spheroidal wave functions
+  - Dirichlet and Neumann eigenvalues
+  - computer-assisted proof

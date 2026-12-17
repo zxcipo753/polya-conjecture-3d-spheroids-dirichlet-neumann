@@ -1,0 +1,2321 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Pólya's Conjecture for Dirichlet and Neumann Eigenvalues of All Three-Dimensional Spheroids},pdfauthor={Peiwei Wu and Qian Peng}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Dcount}{N_{\mathrm D}}
+\newcommand{\Ncount}{N_{\mathrm N}}
+\newcommand{\volterm}{\mathcal W}
+\newcommand{\Sum}{\mathop{\Sigma}\nolimits}
+\newcommand{\Int}{\mathcal I}
+\newcommand{\dd}{\,d}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\arc}{\sigma}
+\newcommand{\pr}{\mathrm{P}}
+\newcommand{\ob}{\mathrm{O}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\diag}{diag}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\allowdisplaybreaks[2]
+
+\title{Pólya's Conjecture for Dirichlet and Neumann Eigenvalues of All Three-Dimensional Spheroids}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 17, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove both of Pólya's eigenvalue inequalities for every solid ellipsoid
+of revolution in three dimensions. The estimates hold at every index, with
+no restriction on the axis ratio. At fixed frequency we associate to each
+azimuthal order a planar region whose area is a meridian integral. An exact
+identity relates the angular action to the limiting phase of a radial
+solution continued beyond the boundary. For prolate spheroids we control
+the error of horizontal summation by the one-sided variation of an inverse
+slope. For oblate spheroids we pair opposite parities on one branch of the
+action curve and shift only selected rows on the other. The proof is
+computer-assisted. Integer and rational comparisons certify the uniform
+phase bounds, the remaining bounded ranges and the estimates under dilation.
+\end{abstract}
+
+\section{Introduction}
+
+For $A\ge B\ge C>0$ let
+\[
+ E(A,B,C)=\{x\in\R^3:x_1^2/A^2+x_2^2/B^2+x_3^2/C^2<1\}.
+\]
+We count the eigenvalues of $-\Delta$ with multiplicities, writing
+$0<\lambda_1\le\lambda_2\le\cdots$ for Dirichlet conditions and
+$0=\mu_0<\mu_1\le\cdots$ for Neumann conditions.
+
+\begin{theorem}\label{thm:main}
+If $B=C$ or $A=B$, then on $E(A,B,C)$ one has
+\begin{equation}\label{eq:main}
+ \lambda_k\ge\left(\frac{9\pi k}{2ABC}\right)^{2/3}\quad(k\ge1),
+ \qquad
+ \mu_k\le\left(\frac{9\pi k}{2ABC}\right)^{2/3}\quad(k\ge0).
+\end{equation}
+In particular the assertion includes the ball.
+\end{theorem}
+
+The Weyl term for the count at squared frequency $1$ is
+$\volterm=|E(a,b,c)|/(6\pi^2)=2abc/(9\pi)$. With lower-case letters
+denoting the dilated axes, the equivalent assertion is
+\begin{equation}\label{eq:count}
+ \Dcount({<}1):=\#\{k:\lambda_k<1\}\ \le\ \frac{2abc}{9\pi}
+ \ \le\ \#\{k:\mu_k\le1\}=: \Ncount({\le}1).
+\end{equation}
+Indeed, apply \eqref{eq:count} after dilation by $\sqrt{\lambda_k+\epsilon}$
+and $\sqrt{\mu_k-\epsilon}$, respectively, for $k\ge1$. The two counts
+are respectively at least $k$ and at most $k$; let $\epsilon\downarrow0$.
+The converse follows by taking the last Dirichlet index below one and the
+first Neumann index above one. Below, $\Dcount,\Ncount$ refer to these
+two unit-frequency counts, including the constant in $\Ncount$.
+
+\subsection{Background and scope}
+
+Pólya's question \cite{Polya54} asks whether the leading Weyl term separates
+the two counts at every frequency. His tiling argument \cite{Polya61}
+provides the classical geometric model. For domains with curved boundary a
+different link, between oscillation estimates and lattice counting, is
+particularly useful. Filonov, Levitin, Polterovich and Sher \cite{FLPS}
+proved the Dirichlet inequality for Euclidean balls in all dimensions and
+both inequalities for disks and planar sectors. For higher-dimensional
+Neumann balls see the independent works of Li \cite{LiBalls} and of
+Filonov, Levitin, Polterovich and Sher \cite{FLPSN}. The radial boundary
+condition there depends on the dimension; a phase bound for ordinary Bessel
+zeros alone does not give the Neumann result. Related Neumann estimates for
+annuli and spherical shells were obtained by Dai and Sun \cite{DS} and by
+Li \cite{LiShells}. In particular, retaining the exact volume in a radial
+action integral is important when the geometry degenerates.
+
+We acknowledge the independent contemporaneous computer-assisted proof
+by Michaël Perreault \cite{Perreault}, dated December 16, 2026, of the
+\emph{Dirichlet} inequality for all three-dimensional \emph{oblate}
+spheroids. The present proof treats all four families: prolate Dirichlet,
+prolate Neumann, oblate Dirichlet and oblate Neumann. It does not use that
+proof, a planar ellipse theorem, or any other unrefereed result as an input.
+In particular the ball is obtained here by a limit. The finite certificates
+use pure-integer C++17 programs and exact-rational Python arithmetic, with
+no input tables of spectra, special functions or precomputed enclosures.
+
+\subsection{Geometry of the proof}
+
+Except in \eqref{eq:count} and the final remark, $a\ge b$ are the two
+distinct axis lengths, allowing equality by a limit. We use the following
+convention throughout:
+\[
+\begin{array}{c|c|c|c|c}
+ &\text{axes}&\text{axial semiaxis}&\chi&\volterm\\ \hline
+ \pr &(a,b,b)&a& 1&2ab^2/(9\pi)\\
+ \ob &(a,a,b)&b&-1&2a^2b/(9\pi).
+\end{array}
+\]
+For either boundary condition, pullback to the unit ball gives the quotient
+\[
+ \frac{\sum_{i=1}^3 a_i^{-2}\int |\partial_i u|^2}{\int |u|^2},
+ \qquad (a_1,a_2,a_3)=\text{semiaxes}.
+\]
+Thus each eigenvalue is continuous and nonincreasing in each semiaxis,
+by min--max. The same holds within an azimuthal order for axisymmetric
+stretching. This is the monotonicity used for Neumann counts, not general
+Neumann monotonicity under inclusion.
+
+The separation constant is not a known lattice coordinate. We replace it by
+the angular action $I$ and graph the radial action $Y$ against $I$. The
+identity $I=n+2e$ of Section~\ref{sec:lift} uses the \emph{same} phase
+excess $e$ that controls the displacement of the radial zeros. This
+correlation, together with $-1/2\le Y'\le0$, is what permits the estimates
+on integer rows. The two shapes require different treatments of curvature.
+Here is the division of the proof; a shared endpoint belongs to either
+range. All terminating decimals in the estimates are exact rationals.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Geometry & Range & Argument \\ \midrule
+Both & $b\le2$ & Trial spaces, Section~\ref{sec:small}\\
+Prolate, Dirichlet & $2\le b\le40$ & Direct rows, Appendix~\ref{app:rows}\\
+Prolate, Neumann & $2\le b\le48$, $48\le b\le96$ & Rows and transition, Appendix~\ref{app:rows}\\
+Prolate & Remaining $b$ & Variation estimate, Section~\ref{sec:prolate}\\
+Oblate & $2\le b\le a\le512$ & Form comparison, Appendix~\ref{app:compact}\\
+Oblate & $a\ge512$, $b\ge2$ & Pairing and rows, Sections~\ref{sec:left}--\ref{sec:tail}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The phase certificates are proved in Appendix~\ref{app:phase}; the last
+one-dimensional cover and the reproduction instructions are in
+Appendices~\ref{app:margins} and~\ref{app:run}.
+
+\begin{remark}[Normalization]
+The factor $9\pi/2$ in \eqref{eq:main} is fixed by volume, not surface
+area. Even replacing it by $6\pi$ (hence also by $6\pi^2$) on the
+Dirichlet side fails by a finite test. Grid cubes of side $1/100$ with
+closure inside the unit ball cover the ball of radius $.98$ up to a null
+set. There are more than $3{,}900{,}000$ such cubes. Each contributes at least
+$\pi 98^3/6$ modes below $(10^4\pi)^2$: round the coordinates of the
+positive octant of radius $98$ up to integers, obtaining triples of length
+less than $100$. Zero extension and min--max give
+$\lambda_k<(10^4\pi)^2$ at $k=1{,}800{,}000{,}000{,}000$, although
+$6\pi k>(10^4\pi)^3$.
+\end{remark}
+
+\section{Separated forms and the action region}\label{sec:actions}
+
+\subsection{The index at a fixed frequency}
+
+Suppose $a>b$ and put $f=\sqrt{a^2-b^2}$. In cylindrical coordinates
+$(s_{\rm ax},\rho,\phi)$ use
+\[
+ s_{\rm ax}=r\eta,\qquad \rho=\sqrt{D}\sqrt{1-\eta^2},\qquad
+ D=r^2-\chi f^2,\qquad -1<\eta<1,
+\]
+leaving the azimuth $\phi$ unchanged. Write $(r_-,r_+)=(f,a)$ in case
+$\pr$ and $(0,b)$ in case $\ob$. We use the classical spheroidal
+separation (compare \cite[\S\S30.13--30.14]{DLMF}) at the level of forms.
+For a quantity depending on an order $m\ge0$ set
+\[
+ \Sum L=L(0)+2\sum_{m=1}^\infty L(m),\qquad
+ \Int L=2\int_0^\infty L(m)\dd m.
+\]
+The sum accounts for both signs of the Fourier order. We will often omit
+the argument $m$.
+
+\begin{lemma}[Separation]\label{lem:sep}
+In order $m$, use the regular angular eigenfunctions, indexed by
+$n=0,1,\ldots$ in order of increasing eigenvalue, of
+\begin{equation}\label{eq:angular}
+ -((1-\eta^2)g')'+\left(\frac{m^2}{1-\eta^2}+\chi f^2\eta^2\right)g=tg.
+\end{equation}
+The eigenvalues are simple, the parities are $(-1)^n$, and $t>t_*$, where
+$t_*=m^2$ in case $\pr$ and $t_*=m^2-(f-m)_+^2$ in case $\ob$.
+For each such $t$ the radial equation and flux are
+\begin{equation}\label{eq:radial}
+ (D R')'+\left(r^2-t-\frac{\chi m^2 f^2}{D}\right)R=0,
+ \qquad P=DR',\qquad Q=(r^2-t)D-\chi m^2 f^2.
+\end{equation}
+On the left use $R\sim(r-f)^{m/2}$ in case $\pr$; in case $\ob$ use
+$(R(0),R'(0))=(1,0)$ or $(0,1)$ according as $n$ is even or odd.
+The required comparisons are an upper count by the strict negative
+indices, and a lower count by the nonpositive indices, of
+\begin{equation}\label{eq:radform}
+ \int_{r_-}^{r_+}\left(D|R'|^2-\frac{Q}{D}|R|^2\right)\dd r
+\end{equation}
+with, respectively, zero trace or free trace on the right. The indices
+are summed in $n$, then with $\Sum$ in $m$.
+\end{lemma}
+
+\begin{proof}
+The volume Jacobian is $r^2-\chi f^2\eta^2$. In energy minus mass the
+derivative coefficients in $r,\eta$ are $D,1-\eta^2$, and the potential is
+\[
+ \frac{m^2}{1-\eta^2}+\chi f^2\eta^2-r^2+\frac{\chi m^2 f^2}{D}.
+\]
+Diagonalizing the angular part gives \eqref{eq:radform}; no change of
+Hilbert-space density changes the sign of this quadratic form. The angular
+operator is the spherical operator of order $m$ plus a bounded potential.
+Regularity excludes the infinite-energy solution at either pole. Simplicity
+follows from the Wronskian, and oscillation and reflection give the parity.
+Minimizing the potential gives $t_*$; equality would require a constant
+eigenfunction and constant potential.
+
+Here are the domain details at the coordinate singularities. Smooth
+Dirichlet test functions belong to the separated form domain, with zero
+outer trace. Expansion in the angular eigenbasis there gives the upper
+index bound by density. For the lower bound it suffices to realize finite
+sums of products from the regular separated subspaces in physical $H^1$.
+For $\pr$ one can cut off bounded functions logarithmically at each
+singular face: in its normal distance $d$ the derivative weight vanishes
+linearly, and the cutoff linear in $\log d$ between $\epsilon^2$ and
+$\epsilon$ costs $O(1/|\log\epsilon|)$ in energy. Truncation gives the
+same approximation for finite-energy functions. The negative-power or
+logarithmic local solution at $f$ has infinite derivative energy.
+
+For $\ob$ the two points $\eta,-\eta$ at $r=0$ coincide on the focal disk.
+Reflection across its plane makes the odd trace zero and leaves the even
+trace free. This gives the stated initial conditions up to normalization.
+The separated products have matching traces across the disk off its rim.
+They are bounded with finite energy, and the rim and axis can be removed
+by logarithmic cutoffs in the distance to these curves: the transverse
+volume element supplies the same factor $d$. Away from the exceptional
+sets the coordinates are smooth. These two index comparisons suffice;
+they require no smooth coordinate inverse on the focal set.
+\end{proof}
+
+The allowed interval is the component of $Q>0$ extending to infinity.
+On an initially forbidden interval the solution is positive and $P\ge0$
+by \eqref{eq:radial}. The Dirichlet index counts zeros strictly between
+the endpoints. For Neumann count the successive stationary points in the
+allowed interval, including the right endpoint if it is one. Include the
+initial stationary point when the left condition is free and the interval
+is allowed immediately. Indeed the constant test is then negative on
+short intervals, while the subspace vanishing at the right is positive
+there by oscillation. If initially forbidden there is no count up to the
+turn. At a later natural crossing the endpoint derivative of a zero
+eigenvalue has the sign of $-Q/D<0$, by differentiating the form on the
+moving interval. Thus each crossing adds one. These are the usual
+one-dimensional oscillation rules, also obtained at $f$ by truncating at
+$f+\epsilon$ with the regular logarithmic derivative and passing to the
+limit. Orders $m\ge b$ in $\pr$ and $m\ge a$ in $\ob$ have no contribution:
+the azimuthal term $m^2/\rho^2$ already exceeds one almost everywhere.
+
+\subsection{Actions and their derivatives}
+
+For $t\ge t_*$ put
+\begin{equation}\label{eq:action}
+ \begin{split}
+ I(t)&=\frac1\pi\int_0^\pi
+  \sqrt{\left(t-\chi f^2\cos^2\vartheta-m^2/\sin^2\vartheta\right)_+}\dd\vartheta,\\
+ \arc(r)&=\int_{r_-}^r\frac{\sqrt{Q(\rho)_+}}{D(\rho)}\dd\rho,\qquad
+ Y(I(t))=\arc(r_+)/\pi .
+ \end{split}
+\end{equation}
+We set $I(t)=0$ below $t_*$ and extend $Y$ constantly to negative
+arguments. Its positive part has width $W=I(T)$ where $Q(r_+,T)=0$;
+write $H=Y(0)$. Use zero graphs for the excluded orders. Put
+\[
+ H_c(m)=\frac{\sqrt{c^2-m^2}-m\arccos(m/c)}{\pi}\quad(0\le m<c),
+ \qquad H_c(m)=0\quad(m\ge c).
+\]
+For $\pr$ factor $Q=(r^2-h^2)(r^2-\ell^2)$ with
+$0\le\ell\le f\le h$. The change $z=\sqrt D$ gives
+\begin{equation}\label{eq:prarc}
+ d\arc=\sqrt{\left(1-\frac{m^2}{z^2}-\frac{t-m^2}{z^2+f^2}\right)_+}\dd z,
+ \qquad T=a^2-\frac{m^2f^2}{b^2},\qquad H=H_b(m).
+\end{equation}
+For $\ob$ there are two branches:
+\begin{align*}
+ t<m^2 &: \quad Q=(r^2+c)(r^2+d),\qquad 0<c\le d\le f^2,\\
+ t\ge m^2 &: \quad Q=(r^2-l^2)(r^2+d),\qquad
+ l\ge0,\quad d=f^2\left(1-\frac{m^2}{l^2+f^2}\right)\ge0.
+\end{align*}
+Here $c,d$ are local root parameters. With $s$ the abscissa of the join,
+\begin{equation}\label{eq:obheights}
+ \begin{aligned}
+ T&=b^2+m^2 f^2/a^2, & s&=I(m^2)=2H_f(m),\\
+ h&=Y(s)=H_a(m)-H_f(m), & H&=\begin{cases}
+ (b-m\arctan(b/f))/\pi,&m<f,\\ h,&m\ge f.
+ \end{cases}
+ \end{aligned}
+\end{equation}
+Indeed at $m^2$ use $z=\sqrt D$ radially and $z=f\sin\vartheta$ in the
+angular half-integral. At $t_*<m^2$ one has $\sqrt Q=D-mf$.
+
+\begin{lemma}[Period and phase at infinity]\label{lem:period}
+Let $r_0$ be $h$ in case $\pr$ and $0$ or $l$, respectively, on the two
+branches in case $\ob$. At regular parameters, with the slope formula
+restricted to the support,
+\begin{equation}\label{eq:deriv}
+ \pi I'(t)=\int_{r_0}^\infty\frac{dr}{\sqrt Q},\qquad
+ -2Y'(I(t))=\frac{\displaystyle\int_{r_0}^{r_+}dr/\sqrt Q}
+ {\displaystyle\int_{r_0}^\infty dr/\sqrt Q}.
+\end{equation}
+In both cases $Y$ is nonincreasing and $1/2$-Lipschitz, and
+\begin{equation}\label{eq:infinity}
+ \lim_{r\to\infty}(r-\arc(r))=\tfrac\pi2(I(t)+m).
+\end{equation}
+In case $\ob$, $Y$ is concave on $[0,s]$ and convex on $[s,W]$. On the
+nonempty left branch
+\begin{equation}\label{eq:alpha}
+ -2Y'\ge\alpha_m:=\frac2\pi\arctan\frac{b}{\sqrt{f(f-m)}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Differentiate the angular half-integral and set $x=f\cos\vartheta$.
+For $\pr$ this gives for $\pi I'$ the integral from $0$ to $\ell$ of
+$[(h^2-x^2)(\ell^2-x^2)]^{-1/2}$; put $x=h\ell/r$. For $\ob$ on the
+left the integral runs from $\sqrt c$ to $\sqrt d$ with integrand
+$[(d-x^2)(x^2-c)]^{-1/2}$. The substitution
+$x^2=c+(d-c)\sin^2\varphi$ agrees, on reversing the angle, with
+$r=\sqrt c\tan\varphi$ in the radial period. On the right integrate
+$[(d-x^2)(x^2+l^2)]^{-1/2}$ from $0$ to $\sqrt d$ and put $x=l\sqrt d/r$.
+Differentiation of the radial action now gives the ratio.
+
+At $t_*$, \eqref{eq:infinity} follows by \eqref{eq:prarc} or the
+integrations giving \eqref{eq:obheights}. Integrate the first identity
+of \eqref{eq:deriv} from there, using the radial derivative
+$-1/(2\sqrt Q)$ on the allowed set. Tonelli's theorem applies to the
+nonnegative differences of the integrands, including for the infinite
+upper limit. This proves absolute continuity through exceptional parameters
+(in particular $m=0,t=f^2$ in $\pr$ and the join in $\ob$); a logarithmic
+singularity of a period causes no jump. The ratio bound gives the claimed
+Lipschitz estimate.
+
+On the oblate left branch the logarithmic derivative in $t$ of the
+period density is $D/(2Q)$, decreasing in $r$. Thus the fraction of its
+mass below $b$ increases; its initial value at the double root is
+\eqref{eq:alpha}. On the right the denominator decreases, by
+$r=l/\sin\varphi$ and the increase of $l,d$, whereas the omitted tail
+increases. At a two-sided join the ratio tends to one from both sides,
+since the full period diverges and the tail stays bounded. In particular
+there is no extra variation at the join.
+\end{proof}
+
+\subsection{A meridian formula}
+
+\begin{lemma}\label{lem:area}
+In the meridian half-ellipse $\mathcal M$ with $\rho>0$,
+\begin{equation}\label{eq:area}
+ A_m:=\int_0^W Y(x)\dd x
+ =\frac1{4\pi}\int_{\mathcal M}(1-m^2/\rho^2)_+\dd s_{\rm ax}\dd\rho,
+ \qquad 0\le\Sum A_m-\volterm\le .064a .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Integrate $Y(I(t))I'(t)$ first in $t$, from
+$L=\chi f^2\cos^2\vartheta+m^2/\sin^2\vartheta$ to
+$U=r^2-\chi m^2 f^2/D$. For $U>L$ the integral of
+$\sqrt{(U-t)/(t-L)}$ is $\pi(U-L)/2$. Now
+$U-L=(r^2-\chi f^2\cos^2\vartheta)(1-m^2/\rho^2)$ and the meridian
+Jacobian in $r,\vartheta$ is $(r^2-\chi f^2\cos^2\vartheta)/\sqrt D$.
+For the second assertion the continuous order integral gives $4\rho/3$.
+The primitive from $0$ to $R$ of the discrete sum minus this integral is
+\[
+ R+2\sum_{1\le m\le R}\frac{(R-m)^2}{R}-\frac{2R^2}3.
+\]
+It lies in $[0,3/8]$ up to $1$; thereafter it equals
+$1/3-u(1-u)(1-2u)/(3R)$, $u=\{R\}$, in $[0,.4]$ by maximizing the cubic.
+Apply this on each axial slice. The integrated continuous term is exactly
+$\volterm$, and the error is at most $.4(2a)/(4\pi)$.
+\end{proof}
+
+\section{The radial phase}\label{sec:phase}
+
+Continue the regular solution of \eqref{eq:radial} to infinity. Where
+$Q>0$ put $p=\sqrt Q$, use dots for differentiation in $\arc$, and set
+\begin{equation}\label{eq:phase}
+ \theta=\arg(P+i pR),\qquad G=\frac{\dot p}{2p},\qquad
+ E=\theta-\arc,\qquad \dot\theta=1+G\sin2\theta .
+\end{equation}
+Use the continuous argument starting at zero at an interior turn. At an
+allowed left endpoint use $\pi/2$ for free data and zero for odd data;
+at an endpoint turn these are the one-sided limits. For example, when
+$h=f$ in $\pr$, $m=0$ and the flux becomes negative immediately.
+Crossings of multiples of $\pi/2$ in the open interval are upward. A zero
+or stationary point below always means one in the allowed region, with
+the initial stationary point included as in Lemma~\ref{lem:sep}.
+
+Two identities will be used in complementary directions. On any closed
+subinterval of the allowed interval,
+\begin{equation}\label{eq:ibp}
+ \Delta E=-\tfrac12[G\cos2\theta]+\tfrac12\int\dot G\cos2\theta\dd\arc
+                  -\int G^2\sin^2(2\theta)\dd\arc .
+\end{equation}
+This follows by differentiating $\cos2\theta$. In particular $E$ has a
+limit $E_\infty=\pi e$: $G=O(1/r)$ is eventually decreasing and
+$d\arc/dr\to1$. Convergence is locally uniform in the parameters on
+compact sets with $f>0$, by the same estimates on a common tail.
+There are infinitely many crossings. Where $G$ is nonnegative and
+decreasing, every subsequent excess on that interval is at most
+$E+G\cos^2\theta$ at the starting point. For the second identity set
+$w=\sqrt p\,R$, $\psi=\arg(\dot w+iw)$, taking the branch agreeing with
+$\theta$ at zeros. Direct substitution gives
+\begin{equation}\label{eq:liouville}
+ \begin{split}
+ \ddot w+(1-\dot G-G^2)w&=0,\qquad \psi=\arg(P+GpR+i pR),\\
+ (\psi-\arc)^{\displaystyle\cdot}&=(-\dot G-G^2)\sin^2\psi .
+ \end{split}
+\end{equation}
+In particular $\psi-\theta\to0$ at infinity and $\psi\le\theta$ when
+$G\ge0$.
+
+\subsection{A common turning-point scale}
+
+For $\pr$ put $r_0=h$, $u=h^2-f^2$, $g=h^2-\ell^2$; for $\ob$ with
+$t\ge m^2$ put $r_0=l$, $u=l^2+f^2$, $g=l^2+d$. Thus
+$D=r^2-r_0^2+u$ and $Q=(r^2-r_0^2)(r^2-r_0^2+g)$. Choose $L>0$ so that
+\begin{equation}\label{eq:scale}
+ \frac{L^{3/2}\sqrt{L+g}}{2\sqrt{r_0^2+L}(u+L)}=1,
+ \qquad X=\frac{r^2-r_0^2}{L},\quad
+ (A,B,C)=\left(\frac L{r_0^2+L},\frac L{u+L},\frac L{g+L}\right).
+\end{equation}
+The left side increases from zero to infinity by logarithmic
+differentiation. These letters are local to the scaling, not semiaxes.
+Put $A_X=1-A+AX$ and similarly for $B_X,C_X$. With
+$T_X=B_X\sqrt{A_X}$, $U=XC_X$ and $Z=P/\sqrt{L(L+g)}$ we get
+\begin{equation}\label{eq:scaled}
+ \frac{dR}{dX}=Z/T_X,\quad \frac{dZ}{dX}=-UR/T_X,\quad d\arc=\sqrt U\dd X/T_X\quad(X>0).
+\end{equation}
+Writing $(a_X,b_X,c_X)=(AX/A_X,BX/B_X,CX/C_X)$ gives
+\begin{equation}\label{eq:G}
+ G=\frac{T_X(1-C+2CX)}{4U^{3/2}},\qquad
+ -\frac{\dot G}{G^2}=6-\frac{2a_X+4b_X+8c_X/(1+c_X)}{1+c_X}.
+\end{equation}
+
+\begin{proposition}[Prolate phase]\label{prop:pphase}
+For every $t>m^2$ in $\pr$, put $\epsilon=.025$ and take
+\[
+\begin{array}{c|rr}
+ &d&\delta\\ \hline
+ m=0&-.05&.40\\ m\ge1&.16&.33
+\end{array}
+\]
+Then, with subscripts specifying evaluation at a crossing,
+\begin{equation}\label{eq:pphase}
+ d\le e\le\delta,\qquad E_{R=0}/\pi\le\min(\delta,e+\epsilon),
+ \qquad E_{P=0}/\pi\ge e .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Here $0\le u\le g\le h^2$ and $A\le C\le B$. In \eqref{eq:G} replace
+$a_X$ by $c_X$ and $b_X$ by $1$ to obtain $-\dot G/G^2\ge7/8$.
+Consequently $G$ decreases to zero, $G(1)\le1/2$ in the variable $X$,
+and $\int_{\arc}^\infty G^2\dd\arc\le8G(\arc)/7$. Equations
+\eqref{eq:ibp} and \eqref{eq:liouville} give
+\begin{equation}\label{eq:bracket}
+ \psi-\arc-G/7\le E_\infty\le E+G\cos^2\theta .
+\end{equation}
+Indeed the negative part of $-\dot G-G^2$ is at most $G^2/8$. The upper
+bound applies to every later zero and gives the stationary point comparison.
+It also gives $\theta\le\pi/2+\arc$: start at the first stationary point,
+before which the claim is immediate. If the initial angle is $\pi/2$,
+$G=O(1/\arc)$ and $\theta-\pi/2=O(\arc)$ by the regular expansion, so
+$G\cos^2\theta\to0$.
+
+Appendix~\ref{app:phase} verifies the two tests in \eqref{eq:bracket}
+against $d\pi,\delta\pi$ at points $X\ge1$ before the first zero. The
+points may be different for the two tests. Thus all zeros satisfy the
+absolute upper bound. At each zero $\psi=\theta$, so the lower bound gives
+$E\le E_\infty+1/14<E_\infty+\epsilon\pi$. This argument does not require
+a nonnegative Liouville correction throughout the allowed interval.
+\end{proof}
+
+\begin{proposition}[Oblate phase to the right of the join]\label{prop:oright}
+For $t\ge m^2$ in $\ob$, in either parity,
+\begin{equation}\label{eq:ophase}
+ 0\le e\le\tfrac12,\qquad E_{R=0}\le\pi e\le E_{P=0}.
+\end{equation}
+Moreover, with $\tau=5f+40$,
+\begin{equation}\label{eq:better}
+ t\ge m^2+\tau\quad\Longrightarrow\quad .175\le e\le .325 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The order is now $B\le C\le A$. Since $a_X\le1$ and $b_X\le c_X$,
+the inequality $2+4c_X+8c_X/(1+c_X)\le5(1+c_X)$ gives
+$1\le-\dot G/G^2\le6$. Thus $\psi-\arc$ increases from zero:
+$\sqrt p R$ vanishes at the turn with positive divergent logarithmic
+derivative in $\arc$. This gives the zero comparison and $e\ge0$.
+Use \eqref{eq:ibp} at stationary points, the first at angle $\pi/2$,
+for the other two bounds. At $l=0$ these conclusions follow from the
+one-sided expansions, or by continuity; for even data the initial angle
+is $\pi/2$ and $G\cos^2\theta\to0$.
+
+For \eqref{eq:better}, $l^2d\ge\tau f^2$ and $l^2\ge\tau$. The left side
+of \eqref{eq:scale} at $L=2l^2/3$ is at least one provided
+\[
+ l^4(5l^2/3+d)\ge(45/2)(5l^2/3+f^2)^2 .
+\]
+By Cauchy--Schwarz it suffices that
+$37.5/\tau+22.5 f^2/\tau^2\le1$, which follows on expanding. Hence
+$A\le.4$. Appendix~\ref{app:phase} proves \eqref{eq:better} on this
+entire ordered box, allowing every nonnegative initial impedance, including
+infinity, at the beginning of the forbidden interval.
+\end{proof}
+
+\subsection{The oblate branch without an interior turn}\label{sec:noturn}
+
+For $t_*<t<m^2$ write
+\[
+ K=\frac{m^2-t}{f}=\frac{cd}{f^3},\qquad
+ e_0=\begin{cases}1/2&\text{even},\\0&\text{odd}.\end{cases}
+\]
+We need to bound the following four quantities from above:
+\begin{equation}\label{eq:four}
+ \frac{E_{R=0}}\pi-e_0,\qquad \frac{E_{R=0}}\pi-e,\qquad
+ e_0-\frac{E_{P=0}}\pi,\qquad e-\frac{E_{P=0}}\pi .
+\end{equation}
+The distinction between a comparison with the initial and with the final
+phase will be used when the angular coordinate is shifted.
+
+\begin{lemma}[Threshold estimates]\label{lem:threshold}
+For $K\ge k>0$ the four quantities in \eqref{eq:four} and $|e-e_0|$
+are at most $C/(2k)$, where one may take
+\begin{equation}\label{eq:leftconst}
+ C=.510\quad\text{always},\qquad
+ C=.285\quad(k\le .32f),\qquad C=.160\quad(k\le .05f).
+\end{equation}
+The restrictions are on $k$, not on $K$.
+\end{lemma}
+
+\begin{proof}
+Here $G(0)=G(\infty)=0$, and the initial Liouville angle is $\pi e_0$.
+By \eqref{eq:liouville} the drop of $\psi-\arc$ on any interval is at most
+\[
+ \mathcal L=\int_0^\infty(\dot G+G^2)_+\dd\arc .
+\]
+The rise is bounded by the same integral, since the integral without the
+positive part is nonnegative. The angles agree at a zero and $\theta\ge\psi$
+at a stationary point. Thus $\mathcal L/\pi$ bounds all five expressions.
+It is important here to take the positive part \emph{after} combining
+the derivative and the square.
+
+For clarity we derive the rational test for $K\mathcal L$. Put
+$v=\sqrt d/f$, $s_1=c/d$, $u=r/\sqrt{r^2+c}$, $y=1-u^2$,
+$Y_1=y+s_1u^2$ and $\delta_1=(1-v^2)s_1u^2/Y_1$.
+Thus $K/f=v^4s_1$. In the original variable
+\begin{equation}\label{eq:leftG}
+ G=\frac{r(r^2+f^2)(r^2+z)}{2Q^{3/2}},\qquad z=(c+d)/2.
+\end{equation}
+Equivalently, for $x=r/\sqrt c$,
+\[
+ G=\frac{v}{2K}\frac{x(1+v^2s_1x^2)}{\sqrt{(1+x^2)(1+s_1x^2)}}
+ \left(\frac1{1+x^2}+\frac{s_1}{1+s_1x^2}\right).
+\]
+In particular $KG=(v/2)u\sqrt{y/Y_1}(1-\delta_1)(Y_1+s_1)$ and
+$d\arc/du=K/(v\sqrt{Y_1}(1-\delta_1)y^{3/2})$. Differentiating and
+adding the square term yields
+\begin{equation}\label{eq:loss}
+ K\mathcal L=\frac v4\int_0^1\sqrt{\frac y{Y_1}}
+ \left[(1-\delta_1)\left(5Y_1-3+s_1+\frac{s_1}{Y_1}\right)
+ -4\delta_1\left(1+\frac{s_1}{Y_1}\right)\right]_+\dd u .
+\end{equation}
+The integrand is nonincreasing in $u$. Indeed the square root decreases,
+$\delta_1,s_1/Y_1$ increase, and the positive part of
+$5Y_1-3+s_1+s_1/Y_1$ decreases. For the last fact use its derivative
+$5-s_1/Y_1^2$; if $s_1<1/5$ the possible upturn ends at
+$6s_1-2<0$. At zero parameters take one-sided bounds.
+
+The following are rational upper bounds, proved by the finite sum in
+Appendix~\ref{app:margins}:
+\begin{equation}\label{eq:losstable}
+ \begin{array}{c|rrrrrrr}
+ K/f\text{ at most} & .06& .10& .35& .40& .50& .60&1\\ \hline
+ 2K\mathcal L/\pi\text{ at most} & .160&.180&.285&.310&.340&.440&.510.
+ \end{array}
+\end{equation}
+For $k\le.05f$ use the first entry up to $.06f$; beyond it the ratios
+of each next bound to the preceding breakpoint are at most $.160/.05$.
+For $k\le.32f$ use the third entry up to $.35f$ and the analogous ratios
+bounded by $.285/.32$. This proves \eqref{eq:leftconst}.
+\end{proof}
+
+\begin{lemma}[Bounds at the join]\label{lem:caps}
+Regardless of $K>0$, the two zero comparisons in \eqref{eq:four} are
+bounded by $.41$ in even parity and $.50$ in odd parity. The two
+stationary comparisons are bounded by $.61$ and $.41$, respectively.
+For even data $-.11\le e\le.71$.
+\end{lemma}
+
+\begin{proof}
+The function in \eqref{eq:leftG} is nonnegative and unimodal. The
+polynomial determining the sign of its derivative in $r^2$ has coefficients
+in descending order
+\[
+ -1,\quad z-3f^2,\quad5(cd-zf^2),\quad
+ 3(z+f^2)cd-4f^2z^2,\quad f^2zcd .
+\]
+There is just one sign change. Also $G\le1/\arc$, since $p/D$ increases
+and $rp'/p\le2$. On any subinterval \eqref{eq:ibp} bounds the change of
+$E$ between $-\max G-\int G^2\dd\arc$ and $\max G$, using unimodality.
+The first zero has arc at least $\pi/2$, since the sine in the last
+quarter-turn is nonpositive. From any zero the excess can therefore
+drop by at most $2/\arc\le4/\pi$ or rise by at most $1/\arc\le2/\pi$.
+This proves the zero comparison with $e$, and for even data also with
+$e_0$, since the first zero has excess at most $\pi/2$.
+
+For odd data, if the peak precedes the first stationary point, the
+excess never exceeds $\pi/2$ and cannot rise above its value at that
+point thereafter, by \eqref{eq:ibp}. Otherwise, writing $M=\max G$, the
+first stationary arc is at least
+\[
+ \int_0^{\pi/2}\frac{d\theta}{1+M\sin2\theta}
+ \ge\frac{\pi/2}{1+2M/\pi}
+\]
+by Jensen's inequality, whereas the peak arc is at most $1/M$. Hence
+$M\le1/(\pi/2-2/\pi)<.41\pi$. These estimates give the odd zero bound
+relative to $e_0$ and the first stationary bound relative to $e$. Later
+stationary points have arc at least $\pi/2$. Finally $E\ge0$ until arc
+$\pi/2$; thereafter the possible drop is at most $4/\pi$.
+
+For even data, compare the initial stationary point with the first zero
+and use the subsequent rise bound; this also gives $e\le1/2+2/\pi^2$.
+Later stationary points again have arc at least $\pi/2$. To bound the
+drop from $\pi/2$, if $M\le2/\pi$ use
+$\int G^2\dd\arc\le\int_0^\infty\min(M,1/\arc)^2\dd\arc=2M$ and
+$6/\pi<.61\pi$. Otherwise $G$ decreases after arc $\pi/2$. The first
+zero has arc $s_0\le\pi$: on the negative-sine quarter compare with
+$G=1/\arc$, whose phase
+\[
+ \arg(\arc\cos\arc-\sin\arc+i\arc\sin\arc)
+  =\pi/2+\arc/3+O(\arc^3)
+\]
+starts below the actual $\pi/2+\arc+o(\arc)$ and reaches $\pi$ at
+$\arc=\pi$. From that first zero \eqref{eq:ibp} loses at most
+$\int_{s_0}^\infty G^2\dd\arc\le1/s_0$ by decrease of $G$. Thus later
+excesses are at least $\pi-s_0-1/s_0\ge-1/\pi$. This gives the remaining
+comparisons and the stated lower limit.
+\end{proof}
+
+\section{Lifting the phase identity}\label{sec:lift}
+
+\begin{proposition}\label{prop:lift}
+At the angular eigenvalue of index $n$ in order $m$, with the prescribed
+radial solution, one has the real identity
+\begin{equation}\label{eq:lift}
+                         I(t)=n+2e .
+\end{equation}
+In case $\ob$, for either fixed initial parity, $J(t)=I(t)-2e(t)$ is
+strictly increasing.
+\end{proposition}
+
+\begin{proof}
+Write $A_r=\diag(\sqrt D,\sqrt D,r)$, $g_m(\omega)=e^{im\phi}g(\omega_3)$.
+For $u,\omega\in S^2$ consider the integral
+\[
+ \int_{S^2}\exp(iu\cdot A_r\omega)g_m(\omega)\dd S(\omega).
+\]
+On the exponential kernel the operator $-\Delta_{S^2}+\chi f^2u_3^2$ in
+$u$ agrees with the corresponding operator in $\omega$: the only asymmetric
+terms of the two spherical Laplacians come from
+$|A_r\omega|^2=D+\chi f^2\omega_3^2$ and its counterpart. Integration by
+parts, invariance under axial rotations and simplicity in order $m$ make
+the integral a multiple of $g_m(u)$. It solves the Helmholtz equation in
+the point $A_ru$. Thus its multiplier is a constant times $R(r)$, by
+regularity at $f$ in $\pr$ and reflection in $r$ in $\ob$.
+
+Fix $u$ with $g_m(u)\ne0$. The leading terms at the two poles are
+\begin{equation}\label{eq:poles}
+ \frac{2\pi}{ir}g_m(u)\left(e^{ir}-(-1)^{m+n}e^{-ir}\right)+O(r^{-2}).
+\end{equation}
+For a direct verification take $u\cdot\omega$ as latitude variable, moving
+$\exp(iu\cdot(A_r-r\,\mathrm{Id})\omega)$ into the amplitude. Its difference
+from one is $O(r^{-1})$ with all angular derivatives. The circle average
+of a smooth amplitude is smooth up to the poles (Taylor expansion in the
+tangent plane cancels odd powers). Integrate twice by parts on $[-1,1]$,
+using $g_m(-u)=(-1)^{m+n}g_m(u)$. For the derivative the two leading terms
+acquire the factors $i,-i$. This proves nonvanishing of the multiplier
+constant and gives $\theta=r-(m+n)\pi/2+o(1)$ modulo $\pi$. By
+\eqref{eq:infinity}, \eqref{eq:lift} follows modulo $2$.
+
+For fixed $m,n$ the integer ambiguity is constant for $f>0$. Indeed the
+angular eigenvalue varies continuously under bounded perturbation; the
+angle at a large ordinary point has its lift fixed by the zeros counted
+from the left. None can escape through that end locally, by the regular
+expansion in $\pr$ or the initial value problem in $\ob$. The convergence
+on the tail is locally uniform by \eqref{eq:ibp}. As $f\downarrow0$,
+$t\to j(j+1)$, $j=m+n$, by the spherical harmonics spectrum. At zero focus
+$I(t)=\sqrt t-m$ for $t\ge m^2$, by elementary integration. Thus $I-n$
+tends to a number in $[0,1/2]$. Proposition~\ref{prop:pphase} forces the
+ambiguity to vanish for $\pr$. In $\ob$ use Proposition~\ref{prop:oright}
+near zero focus unless $m=n=0$, when the even bound in Lemma~\ref{lem:caps}
+suffices as well.
+
+Finally, for fixed oblate parity the Wronskian gives, on the lift specified
+by the zeros,
+\[
+ \partial_t\arg(P+i r^2 R)=
+ -\frac{r^2\int_0^r R^2\dd r}{P^2+r^4R^2}.
+\]
+The difference from $\theta$ tends to zero. Subtract $r$ and use
+\eqref{eq:infinity} to get the limit $-\pi(J(t)+m)/2$. For strictness,
+on a compact parameter interval the numerator divided by $r^2$ stays
+bounded below by a positive constant for large $r$, while the denominator
+divided by $r^2$ stays bounded above. Indeed $\sqrt D R$ satisfies an
+oscillator equation with coefficient $1+O(r^{-2})$; the absolute
+logarithmic derivative of its energy is $O(r^{-2})$. Integrate the
+Wronskian inequality in $t$ before taking the limit. This also works
+across the join.
+\end{proof}
+
+\section{Small minor semiaxes}\label{sec:small}
+
+\begin{lemma}\label{lem:small}
+Both inequalities in \eqref{eq:count} hold in either geometry when $b\le2$.
+In case $\pr$, at every size the Neumann count in order zero is at least
+$\max(1,\floor{2a/\pi})$.
+\end{lemma}
+\begin{proof}
+For $\pr$ the containing square of side $2b$ transverse to the axis has
+first Dirichlet eigenvalue $\pi^2/(2b^2)>1$ when $b\le2$. For Neumann
+use functions of axial position $s$ alone. The weight in both forms is
+proportional to $w=1-s^2/a^2$. For a finite sum $U$ of Dirichlet interval
+modes put $u=U/\sqrt w$. Integration by parts gives
+\begin{equation}\label{eq:weighted}
+ \int w|\nabla u|^2=\int\left(|\nabla U|^2+
+             \frac{\Delta\sqrt w}{\sqrt w}|U|^2\right),\qquad
+ \int w|u|^2=\int |U|^2.
+\end{equation}
+The potential is nonpositive and the boundary term vanishes by the linear
+vanishing of $U$. The weighted energy is finite. The interval count and
+the constant test give the claimed maximum, at least $a/\pi$ and hence
+at least $2ab^2/(9\pi)$ when $b\le2$.
+
+For $\ob$ the containing box of sides $2a,2a,2b$ permits at most one
+Dirichlet mode in the short direction. Placing a unit square below and
+to the left of each positive lattice point in the remaining quarter-disk
+gives
+\[
+ \Dcount\le\frac{a^2}{\pi}\left(1-\frac{\pi^2}{4b^2}\right)_+
+ \le\frac{2a^2b}{9\pi}.
+\]
+For the last inequality divide by $b$ and use monotonicity up to $2$.
+Use Neumann trials independent of axial position on the disk of radius
+$a$. The weight is now proportional to $w=\sqrt{1-\rho^2/a^2}$.
+Integration of powers gives quotient $m(2m+3)/a^2$ for
+$\rho^m e^{\pm im\phi}$, mutually orthogonal in both forms, with just
+one constant. Alternatively use \eqref{eq:weighted} for sums of smooth
+Dirichlet disk modes. Again $\Delta\sqrt w\le0$, the boundary term is zero
+and the weighted energy is finite. Thus we may use the larger of the
+harmonic count and the Dirichlet disk count.
+
+For $a\ge56$ the latter is at least $a^2/4-2a-1$. Indeed the regular
+disk equation is $(\rho R')'+(\rho^2-m^2)R/\rho=0$. After the turn take
+$p=\sqrt{\rho^2-m^2}$ and $d\arc=p\dd\rho/\rho$. Here
+$G=\rho^2/(2p^3)$ and $-\dot G-G^2>0$. The Liouville angle of
+$\sqrt p R$ starts at zero, including for $m=0$, and is strictly larger
+than the arc thereafter by \eqref{eq:liouville}. Hence there are at least
+$\floor{H_a(m)}$ zeros before $a$. On the positive half-line $H_a$ is
+convex, so its trapezoidal sum majorizes its integral; $\Int H_a=a^2/4$
+by integrating the radial semicircles. Losing one per order proves the
+bound, which exceeds $4a^2/(9\pi)$ for $a\ge56$. For $a\le56$ the finite
+comparison in Appendix~\ref{app:jacobi} gives the same required
+$4a^2/(9\pi)$ lower bound. This suffices since $b\le2$.
+\end{proof}
+
+\section{Prolate spheroids: summing without convexity}\label{sec:prolate}
+
+\subsection{From the angular index to horizontal rows}
+
+Use $d,\delta,\epsilon$ from Proposition~\ref{prop:pphase}, separately
+in each order. The Dirichlet index for angular column $n$ is at most, and
+the Neumann index at least, respectively,
+\begin{equation}\label{eq:columns}
+ \floor{Y(n+2\delta-2\epsilon)+\delta},\qquad
+ \floor{Y(n+2d)+1/2+d} .
+\end{equation}
+Indeed the $j$th zero before the boundary requires
+$j\le Y(n+2e)+\min(\delta,e+\epsilon)$ by \eqref{eq:lift} and
+\eqref{eq:pphase}. The right side is maximized at $e=\delta-\epsilon$
+by the slope bound. The $j$th stationary point has arc at most
+$\pi(j-1/2-e)$, and $Y(n+2e)+e\ge Y(n+2d)+d$. A positive lower count
+forces $Y(n+2e)>0$, so the turn is reached. This proves \eqref{eq:columns},
+including the initial stationary point convention.
+
+Let $X$ be the inverse of $Y$ on its support, $X(0)=W$, $X(y)=0$ above
+$H$. Put
+\begin{equation}\label{eq:pF}
+ X(y)=2(H-y)+F(y)\quad(0\le y\le H),\qquad F(y)=0\quad(y>H).
+\end{equation}
+Then $F$ is nonnegative and nonincreasing, and $A_m=H^2+\int_0^H F$.
+The derivative $w=-F'$ need not be decreasing. We only charge its total
+upward variation $V_m$ as $y$ increases.
+
+\begin{lemma}\label{lem:variation}
+The function $F$ is absolutely continuous and
+\begin{equation}\label{eq:variation}
+ V_0\le\pi a/b,\qquad V_m\le\frac{\pi a}{b}\arcosh(b/m)\quad(0<m<b),
+ \qquad \Sum V_m\le\pi^2a+\pi a/b.
+\end{equation}
+\end{lemma}
+\begin{proof}
+In \eqref{eq:deriv} set $s=\sqrt{r^2-h^2}$, $R=\sqrt{a^2-h^2}$,
+$g=h^2-\ell^2$. Then $w$ is twice the ratio of the tail integral on
+$(R,\infty)$ to the integral on $(0,R)$ for density
+$[(s^2+h^2)(s^2+g)]^{-1/2}$. This ratio increases with $h,g$ by
+monotone density ratios and decreases with $R$. Taking $g=h^2$ gives
+\[
+ w\le\frac{2\arctan(h/R)}{\arctan(R/h)}\le\frac{\pi h}{R}.
+\]
+For the last bound differentiate $\arctan x-\pi x/(\pi+2x)$; it increases
+then decreases to zero. When $m=0$, on $h=f$ one has $R=b$ and decreasing
+$g$ as $t$ increases; on the other piece $g$ increases. The ratio tends
+to zero at the join. This gives the first estimate since $y$ runs in the
+opposite direction to $t$.
+
+For $m>0$ put $u=h^2-f^2\in[m^2,b^2]$. Then $g=u+m^2 f^2/u$.
+Only a decrease in $g$ can decrease $w$ as $u$ increases. The logarithmic
+derivative of the ratio with respect to $g$ in logarithmic coordinates
+has magnitude at most $1/2$, since the corresponding derivative of the
+density lies in $[-1/2,0]$. Also $|d\log g|\le du/u$. Thus the decrease
+is bounded by
+\[
+ \int_{m^2}^{b^2}\frac{\pi a\dd u}{2u\sqrt{b^2-u}}
+ =\frac{\pi a}{b}\arcosh(b/m).
+\]
+Sum by decreasing rectangles, using
+$\int_0^1\arcosh(1/x)\dd x=\pi/2$. All changes of variables hold on
+smooth open pieces; integration of $-F'$ on these pieces and continuity
+at their endpoints give absolute continuity.
+\end{proof}
+
+\begin{lemma}[One-sided row estimate]\label{lem:prows}
+For Dirichlet take $y_j=j-\delta$ and for Neumann $y_j=j-1/2-d$, with
+$j\ge1$. In each case let $q$ be the number of rows $y_j\le H$.
+Writing $N_{\mathrm D,m},N_{\mathrm N,m}$ for the counts in a single
+order before multiplicity, and $\eta=1/2-\delta$, one has
+\begin{equation}\label{eq:prows}
+ \begin{aligned}
+ N_{\mathrm D,m}-A_m&\le 2\epsilon q-\eta F(\eta/2)+V_m/8,\\
+ N_{\mathrm N,m}-A_m&\ge -(H-q)^2+dF(0)
+ -(1/4+d/2)\big(F(0)-F(1/2-d)\big)-V_m/8 .
+ \end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Counting $n\ge0$ in \eqref{eq:columns} bounds a charged row above by
+$X(y_j)+1-2\delta+2\epsilon$ for Dirichlet and below by $X(y_j)-2d$
+for Neumann. No higher Dirichlet row contributes. Inserting
+\eqref{eq:pF}, the linear terms sum to $H^2-(H-q)^2$, with the extra
+$2\epsilon q$ in Dirichlet.
+
+By $F(y)=\int_y^H w$, the Dirichlet saving on $F$ is the integral of
+$w(y)(y-\floor{y+\delta})$. A primitive of the second factor from zero is
+\[
+ \eta z-\eta^2/2+\dist(z-\eta,\Z)^2/2.
+\]
+Subtract $\eta(z-\eta/2)_+$; the remainder lies in $[0,1/8]$. The
+Neumann saving uses $\floor{y+1/2+d}-y$ with primitive
+\[
+ dz+d^2/2-\dist(z+d,\Z)^2/2.
+\]
+Subtract $dz-(1/4+d/2)\min(z,1/2-d)$. Again the remainder lies in
+$[0,1/8]$; before the first row it is $z(1/2-d-z)/2$. Integration by
+parts against $w$ loses at most $V_m/8$ in either case. At the lower
+limit the remainder times $w$ tends to zero, since $zw(z)\to0$ by
+integrability and finite upward variation. At the upper limit the boundary
+term is nonnegative. This proves \eqref{eq:prows}.
+\end{proof}
+
+\subsection{The sum over orders}
+
+\begin{lemma}\label{lem:pwidth}
+Put $v=b/a$, $S=\arccos v/\sqrt{1-v^2}\ge1$, with its limiting value
+at $1$. If $0\le\pi y\le b(\sqrt\Delta-\arctan\sqrt\Delta)$, then
+\begin{equation}\label{eq:pwidth}
+ \Sum F(0)\ge abS/2-a-2b/\pi,\qquad
+ \Sum\big(F(0)-F(y)\big)\le abS\Delta+2a .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $W_\Delta=I(T-a^2\Delta)$. Its angular integrand apart from $a/\pi$
+is the positive-part square root of
+\[
+ M\left(1-\frac{m^2}{b^2\sin^2\vartheta}\right)-\Delta,
+ \qquad M=1-(1-v^2)\cos^2\vartheta .
+\]
+Integrating the semicircles in $m$ gives $\Int W=ab(v+S)/2$ and
+$\Int(W-W_\Delta)\le ab\Delta S$, since
+$\int_0^\pi\sin\vartheta/\sqrt M\dd\vartheta=2S$. Also $\Int H=b^2/4$.
+The errors in $\Sum$ for $W,W_\Delta,H$ are bounded by their respective
+values at zero, by monotone rectangles on the half-line. Finally
+$X(y)\ge W_\Delta$: if $T-a^2\Delta\ge m^2$, insert this parameter in
+\eqref{eq:prarc} at $z=bx$. The radicand is at least
+$\Delta-(1-x^2)/x^2$, since $m/b\le1$. The integral of the positive-part
+square root on $[0,1]$ is $\sqrt\Delta-\arctan\sqrt\Delta$. Now use
+$F(0)=W-2H$ and $F(0)-F(y)\le W-W_\Delta$.
+\end{proof}
+
+\begin{proposition}\label{prop:prolate}
+The two counts in \eqref{eq:count} have the asserted bounds on every
+prolate spheroid with $a>b$.
+\end{proposition}
+\begin{proof}
+For $b\ge40$, use \eqref{eq:prows} with $\eta=.17$ except at order zero,
+where replacing $.10 F(.05)$ by $.17 F(.085)$ costs at most $.07a$.
+Use \eqref{eq:pwidth} with $y=.085$, $\Delta=.10$, together with
+$q\le H+.4$, \eqref{eq:area} and \eqref{eq:variation}. We obtain
+\begin{equation}\label{eq:largeP}
+ \begin{split}
+ \frac{\Dcount-\volterm}{a}
+ &\le .064+.07+\frac{\pi^2+\pi/40}{8}
+   +.05\left(\frac b4+\frac1\pi+.4(2+1/40)\right)\\
+ &\hspace{18mm}-.17(.40b-3-2/\pi)\le2.06-.0555b<0.
+ \end{split}
+\end{equation}
+For $b\ge96$ use $y=.34$, $\Delta=.12$. Replacing the order-zero
+expression by $.16 F(0)-.33(F(0)-F(.34))$ costs at most $.435a$,
+since $F(0)\le a$. Also $|H-q|\le.66$. Thus
+\[
+ \begin{split}
+ \frac{\Ncount-\volterm}{a}
+ &\ge (.08-.33\cdot.12)b-.16(1+2/\pi)-.66-.435\\
+ &\hspace{18mm}-(\pi^2+\pi/96)/8-.66^2(2+1/96)>0 .
+ \end{split}
+\]
+Both hypotheses on $\Delta$ follow from
+$x-\arctan x\ge x^3/3-x^5/5$ with $x=\sqrt\Delta$.
+
+Lemma~\ref{lem:small} treats $b\le2$. Appendix~\ref{app:rows} verifies
+\eqref{eq:columns} against the desired counts for $2\le b\le40$ in
+Dirichlet and $2\le b\le48$ in Neumann. For $48\le b\le96$ it bounds
+the sum of the second right side in \eqref{eq:prows} before the variation
+cost from below by $(1.3-2^{-24})a$. This exceeds
+$(\pi^2+\pi/48)a/8$; the area error has the favorable sign. The checks
+cover the entire ratio interval $0\le b/a\le1$ after division by $a$.
+\end{proof}
+
+\section{Oblate spheroids: pairing the left columns}\label{sec:left}
+
+For the rest of the analytic argument use $\ob$, $a\ge512$, $b\ge2$.
+The remaining compact range is treated directly in Appendix~\ref{app:compact}.
+Write $s,h,H,W$ as in \eqref{eq:obheights}. An \emph{error} means either
+the Dirichlet count minus its action area or the action area minus the
+Neumann count. We bound both errors from above. The final area comparison
+will be made only once, after summation.
+
+\subsection{Quadrature in the azimuth}
+
+\begin{lemma}\label{lem:quadrature}
+For $k,\Delta\ge0$ set $I_k=I(m^2-kf)$, $W_\Delta=I(T-a^2\Delta)$ and
+\[
+ S=\frac af\log\frac{a+f}b,\qquad v=b/a,\qquad 1\le S\le1/v .
+\]
+Then $\Int H_c=c^2/4$, $0\le\Sum s-f^2/2\le1/4$, and
+\begin{equation}\label{eq:quad}
+ \begin{aligned}
+ |(\Sum-\Int) I_k|&\le4.5\sqrt f,&
+ |(\Sum-\Int) W_\Delta|&\le4.5\sqrt a,\\
+ \Int(s-I_k)&=\begin{cases}kf(1+\log(f/k))/2,&0<k\le f,\\
+                              f^2/2,&k>f,\end{cases}
+ & \Int W&=(a^2+b^2S)/2,\\
+ \Int(W-W_\Delta)&\le a^2\Delta S .&&
+ \end{aligned}
+\end{equation}
+At $k=0$ take the continuous value.
+\end{lemma}
+
+\begin{proof}
+For $s=2H_f$ use convexity on the positive half-line. The unit trapezoid
+error is bounded by $1/8$ times the total slope variation there: the
+kernel against the second derivative measure is $x(1-x)/2$ on a unit
+interval in local coordinates. The slope of $s$ increases from $-1$ to
+zero. This gives the claimed two-sided estimate after reflection.
+
+For a semicircle $g(m)=L\sqrt{(1-m^2/R^2)_+}$ we claim
+\begin{equation}\label{eq:semicircle}
+ |\Sum g-\Int g|\le2.25 L/\sqrt R.
+\end{equation}
+For $R<2$ use the monotone rectangle bound $L$. Otherwise use trapezoids
+as far as $j=\floor R-1$; their total error after reflection is at most
+$|g'(j)|/4\le L/(4\sqrt R)$. On the remainder the two half-line errors
+together are at most $g(j)\le2L/\sqrt R$ by monotonicity.
+
+For $I_k$ the semicircle in the angular integrand has radius
+$f\sin\vartheta\,q$ and amplitude $f|\cos\vartheta|q$, with
+$q=\sqrt{(1-k/(f\cos^2\vartheta))_+}$. For $W_\Delta$ they are
+$a\sin\vartheta\,q$ and $a\sqrt{M}\,q$, where
+$M=(b^2+f^2\cos^2\vartheta)/a^2$, $q=\sqrt{(1-\Delta/M)_+}$.
+Zero factors contribute zero. The average of $1/\sqrt{\sin\vartheta}$
+is at most $2$ by the chord bound. This proves the two error estimates.
+Integration in $m$ first gives, with $x=|\cos\vartheta|$, the integrals
+of $f^2(x-k/(fx))_+$ and $a^2\sqrt M(1-\Delta/M)_+$ on $[0,1]$.
+Now $\int_0^1 M^{-1/2}\dd x=S$; elementary integration gives all the
+formulas, including the bounds on $S$.
+\end{proof}
+
+\subsection{Why opposite parities are paired}
+
+Put $M_0=2\ceil{s/2}$. Only $m<f$ has $M_0>0$. Use the area
+$\int_0^{M_0}Y$ for $0\le n<M_0$, with $Y=0$ beyond its support.
+Group columns $x-1,x$ for odd positive $x<M_0$, and put $p_0(x)=2Y(x)$.
+The displacement $2e_0$ is exactly one for the first column and zero
+for the second. This aligns the two reference abscissas at their common
+midpoint $x$.
+
+For $0<z\le D_0=1.22$ define
+\begin{equation}\label{eq:threshold}
+ k(z)=\begin{cases}
+ .510/z,& fz<.90,\\
+ .285/z,& .90\le fz<3.2,\\
+ .160/z,& 3.2\le fz,
+ \end{cases}
+ \qquad \xi(z)=I_{k(z)}-z .
+\end{equation}
+The middle choice obeys $k(z)\le.32f$, the last $k(z)\le.05f$.
+Call $z$ eligible at $x$ if $x<\xi(z)$ or $z=D_0$, and let $\delta(x)$ be
+the infimum of the eligible values, also for real $x\ge0$. It is
+nondecreasing.
+
+\begin{lemma}[Pair estimate]\label{lem:pair}
+The two counts in the pair satisfy, for any eligible shift or any
+$z>\delta(x)$,
+\begin{equation}\label{eq:pair}
+ C_{\mathrm D}(x)\le\floor{p_0(x)+z},\qquad
+ C_{\mathrm N}(x)\ge\floor{p_0(x)-z}+1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $x<\xi(z)$, the parameter $t'=m^2-k(z)f$ is above $t_*$ and
+$J(t')\ge I_{k(z)}-2e_0-z$ in each parity by Lemma~\ref{lem:threshold}.
+Compare with $x-1$ and $x$ respectively, using Proposition~\ref{prop:lift}.
+Both eigenparameters lie to the left of the join and have $K\ge k(z)$.
+Thus \eqref{eq:four} is bounded by $z/2$. For $z=D_0$ the same conclusion
+holds without the restriction on $x$, by Lemma~\ref{lem:caps}; even a
+member on the right is covered by \eqref{eq:ophase} and $|e-e_0|\le.5$.
+
+By the slope bound, $Y(n+2e)-Y(n+2e_0)$ lies between $0$ and $e_0-e$
+in either order. At a zero use the first two comparisons of
+\eqref{eq:four}; at the $j$th stationary point, of arc
+$(j-1/2)\pi-E$, use the last two. The resulting individual upper and
+lower counts are
+\[
+ \floor{Y(x)+e_0+z/2},\qquad \floor{Y(x)+1/2+e_0-z/2}.
+\]
+For a positive lower test the bound on the stationary arc puts that
+crossing before or at the boundary (the initial crossing is counted only
+on an immediately allowed branch). Add the two half-shifted floors to
+obtain \eqref{eq:pair}. Larger shifts only weaken the estimates.
+\end{proof}
+
+We can therefore use $z=\delta(x)+\varepsilon$ and let
+$\varepsilon\downarrow0$ at the end, avoiding any convention about a
+lower floor at a jump. Both true pair counts are nonincreasing in odd
+$x$, by form comparison separately within each parity.
+
+\subsection{Two ways to sum the pairs}
+
+\begin{lemma}\label{lem:leftsum}
+In a fixed order $m<f$ either error on the left is at most
+\begin{equation}\label{eq:basicpair}
+ \frac14+\frac12\int_0^{D_0}\big(s-I_{k(z)}+z+3\big)\dd z .
+\end{equation}
+When $v\le.6$, fix $k\in\{1,2,4,8,16\}$, $d_0=.285/k$, and let $J_0$
+be the largest nonnegative even integer at most $I_k-d_0$, or zero if
+there is none. An alternative bound adds to \eqref{eq:basicpair} the term
+\begin{equation}\label{eq:optionpair}
+ H-Y(J_0)-J_0/4+(1+2d_0)/2+(1/16+d_0/4)/\alpha_m .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The direct option bounds the pair error relative to $p_0(x)$ by
+$\delta(x)$. The midpoint error on any consecutive block relative to
+$\int Y$ is at most $1/4$ in either direction. Indeed on a cell of
+length two the midpoint kernel for the integral of $p_0$ has one sign
+and magnitude at most $1/2$ (on each half it is half the squared distance
+to the nearer endpoint). The positive and negative variations of $p_0'$
+are separately at most one by Lemma~\ref{lem:period}, including the zero
+extension. Divide by two for the integral of $Y$.
+
+For the alternative, $J_0\le s$ and $\delta(x)\le d_0$ for $x<J_0$.
+Indeed $f\ge.8a$ so that $fd_0\ge3.2$ and $k(d_0)\le k$. On $[0,J_0]$
+use $d(u)=\min(d_0,\delta(u+2))$, initially allowing arbitrarily small
+extra shifts. Compare the counts with the integrals of
+\begin{equation}\label{eq:floors}
+ \tfrac12\floor{p_0(u)+d(u)},\qquad
+ \tfrac12\big(\floor{p_0(u)-d(u)}+1\big).
+\end{equation}
+On the first half of a cell the Dirichlet floor dominates the current
+count and on the second half the next count, or $\floor{p_0(J_0)}$ at
+the end. For Neumann, before division by two, the integrand on the second
+half is bounded above by the current count and on the first half by the
+previous one, or $\floor{p_0(0)}+1$ initially. These assertions follow
+from monotonicity of $Y$, the definition of $d$ and \eqref{eq:pair}.
+In the sum only one half of an endpoint difference remains. Its cost
+in either direction is at most $H-Y(J_0)+(1+d_0)/2$.
+
+To bound the centered fractional part in \eqref{eq:floors}, change
+variable to $p_0(u)$. The absolute Jacobian is monotone and at most
+$1/\alpha_m$ by \eqref{eq:alpha}. For constant shift $v_0$ a primitive
+of $\{y+v_0\}-1/2$ is
+\[
+ \frac{\{y+v_0\}(\{y+v_0\}-1)}2\in[-1/8,0].
+\]
+It is $1/2$-Lipschitz in $v_0$. For monotone step shifts, integrate by
+parts: endpoints and weight changes together cost at most
+$1/(8\alpha_m)$, and shift jumps at most $d_0/(2\alpha_m)$. Approximate
+monotone shifts by steps, first using generic arbitrarily small extra
+shifts and then dominated convergence. After division by two this gives
+the last term of \eqref{eq:optionpair}. Apart from these costs, the error
+on the initial block is bounded by $-J_0/4+\int_0^{J_0}d(u)\dd u/2$.
+Use direct midpoint summation on the remaining block.
+
+It remains to charge the shifts. At level $z$ only midpoints
+$x\ge\xi(z)$ can contribute, at most $(M_0-\xi(z)+1)/2$ of them. When
+the initial block is replaced by the integral and $z<d_0$, its new cost
+at that level is at most $\min(J_0,(J_0-\xi(z)+2)_+)/2$. Together with
+the remaining midpoints this is at most $(M_0-\xi(z)+2)/2$, by splitting
+at $\xi(z)=J_0+2$. For $z\ge d_0$ no new cost occurs. Integration in
+$z$, using $M_0<s+2$, proves \eqref{eq:basicpair} and adds just $d_0/2$
+to the alternative's endpoint cost. This gives \eqref{eq:optionpair}.
+\end{proof}
+
+\subsection{The aggregate left error under dilation}
+
+We use a reference size throughout the remaining estimates. If the actual
+axes are $(\gamma a,\gamma a,\gamma b)$, $a=512$, $\gamma\ge1$, we
+divide errors by $\gamma^2$ and evaluate the bounds at $a,b,f$ with
+$f=\sqrt{a^2-b^2}$. In particular $\gamma b\ge2$ does \emph{not} imply
+$b\ge2$ in the reference formulas. Statements about individual modes
+before normalization continue to use the actual axes.
+
+\begin{proposition}\label{prop:left}
+At reference size put $n_f=2f+1$, $\beta=\arctan(b/f)$,
+$\alpha=2\beta/\pi$. Either normalized left error summed over the orders
+is at most
+\begin{equation}\label{eq:L}
+ L=1.88f+D_0(2.25\sqrt f+1/8)
+      +(D_0^2/4+3D_0/2+1/4)n_f .
+\end{equation}
+When $v\le.6$ one may add the smallest of zero and the five quantities
+\begin{equation}\label{eq:Uk}
+ \begin{aligned}
+ U_k={}&\frac{bf+a^2\beta}{2\pi}-\frac{b^2}4-\frac{f^2}8+\frac b\pi
+       +(1/4-\alpha/2)_+V_k\\
+      &+\frac{1+2d_0}2 n_f+(1/16+d_0/4)Z,\\
+ V_k={}&\frac{kf}2(1+\log(512/k))+4.5\sqrt f+1/4+(2+d_0)n_f,\\
+ Z={}&\min\big(n_f/\alpha,\ n_f+(4f/3+1)\pi f/4\big),
+ \qquad d_0=.285/k .
+ \end{aligned}
+\end{equation}
+Here $k=1,2,4,8,16$; at $\alpha=0$ use only the second bound for $Z$.
+\end{proposition}
+
+\begin{proof}
+First work at actual size. Sum \eqref{eq:basicpair} and use
+\eqref{eq:quad}. The terms other than the continuous integral of
+$s-I_{k(z)}$ give the last two terms of \eqref{eq:L} and grow at most
+linearly under dilation. For a constant numerator $c$ and $fx\ge c$,
+\[
+ B_c(x):=\frac12\int_0^x\Int(s-I_{c/z})\dd z
+ =\frac{cf}{4}\big(1+u+u^2/2\big),\qquad u=\log(fx/c).
+\]
+If $fD_0<3.2$ use the crude bound $D_0 f^2/4$. Otherwise charge the
+whole integral of $s$ on $0<fz<.90$; the resulting total bound is
+\begin{equation}\label{eq:B}
+ .90f/4+B_{.285}(3.2/f)-B_{.285}(.90/f)
+             +B_{.16}(D_0)-B_{.16}(3.2/f).
+\end{equation}
+The four logarithms are respectively less than $2.419$, greater than
+$1.149$, less than $8.270+\log\gamma$, and greater than $2.995$, since
+the actual focus is at most $512\gamma$. With $P(u)=u+u^2/2$ the
+coefficient at $\gamma=1$ is at most
+\[
+ .225+\tfrac{.285}4\big(P(2.419)-P(1.149)\big)
+ +\tfrac{.16}4\big(P(8.270)-P(2.995)\big)<1.88 .
+\]
+With $8.270$ replaced by $8.270+\log\gamma$ this upper coefficient
+divided by $\gamma$ decreases by differentiation. This proves the first
+term of \eqref{eq:L}. In particular the first interval in
+\eqref{eq:threshold} needs no small-$K/f$ estimate.
+
+For the alternative, integrate \eqref{eq:alpha} to see that
+\[
+ H-Y(J_0)-J_0/4\le H-h-s/4+(1/4-\alpha/2)_+(s-J_0).
+\]
+Formula \eqref{eq:obheights} gives
+$\Int(H-h)=(bf+a^2\beta)/(2\pi)-b^2/4$ by integration by parts on
+$[0,f]$. The difference $H-h$ decreases there by differentiation and
+vanishes beyond $f$, so the sum costs at most $b/\pi$ extra. Also
+$\Sum s\ge f^2/2$, and $s-J_0\le s-I_k+2+d_0$ for $m<f$. Apply
+\eqref{eq:quad} and use that $(1+\log(a/k))/a$ decreases for $a\ge512$;
+this gives $V_k$ after normalization.
+
+Finally $\alpha_m\ge\alpha$, and the arctangent bound in the proof of
+Lemma~\ref{lem:variation} gives $1/\arctan x\le2/\pi+1/x$. Summing
+$\sqrt{1-m/f}$ by decreasing rectangles yields at actual size
+\[
+ \Sum_{m<f}\frac1{\alpha_m}\le n_f+(4f/3+1)\pi f/(2b).
+\]
+Use the actual $b\ge2$ \emph{before} scaling. The resulting polynomial
+has degree at most two with positive coefficients, proving the second
+bound in $Z$ even in the first ratio interval. All the remaining terms
+of \eqref{eq:optionpair} give exactly \eqref{eq:Uk} under the reference
+convention.
+\end{proof}
+
+\section{Oblate spheroids: rows restricted by action}\label{sec:right}
+
+\subsection{Which rows can be shifted?}
+
+Return first to actual size. For $n\ge M_0$ the eigenparameter is at
+least $m^2$, by $J(m^2)\le s\le M_0$ and Proposition~\ref{prop:lift}.
+Put $P_*=I(m^2+\tau)$, $\tau=5f+40$. Then $P_*\ge M_0$. In fact, for
+$m\le f$ and $t=m^2+u$,
+\[
+ l^2+d=\sqrt{(f^2-m^2-u)^2+4uf^2}\le f^2+2u.
+\]
+With $r=l/\sin\varphi$ in \eqref{eq:deriv} one obtains
+$I'\ge1/(2\sqrt{f^2+2u})$. Integration up to $\tau$ gives an increment
+of at least $2$. For $m>f$ one has $M_0=0$. Every $n\ge P_*$ has
+$t\ge m^2+\tau$ by monotonicity of $J$ and \eqref{eq:ophase}.
+
+If $M_0<W$, put $h_0=Y(M_0)$, $h_*=Y(P_*)$ and use the inverse $X$ of
+$Y$ on its support. Now set
+\begin{equation}\label{eq:oF}
+ F(y)=X(y)-M_0-2(h_0-y)\quad(0\le y\le h_0),\qquad F(y)=0\quad(y>h_0).
+\end{equation}
+By Lemma~\ref{lem:period} this $F$ is nonnegative, nonincreasing and
+convex: the inverse of the decreasing convex branch is convex with
+slope at most $-2$. The area on the right is $h_0^2+\int F$. If
+$M_0\ge W$ there are no right counts, by \eqref{eq:lift} and
+\eqref{eq:ophase}; use zero area, heights and $F$.
+
+\begin{lemma}[Restricted row shifts]\label{lem:shift}
+Take $y_j=j-1/2$, $j\ge1$, $y_j\le h_0$, and put $\eta=.175$. A common
+upper bound for a Dirichlet row and lower bound for a Neumann row is
+\begin{equation}\label{eq:orow}
+                        2(h_0-y_j)+F(y_j).
+\end{equation}
+For Dirichlet replace $F(y_j)$ by $F(y_j+\eta)$ if $y_j+\eta\le h_*$.
+For Neumann replace it by $F(y_j-\eta)$ if $y_j\le h_*$. No Dirichlet
+rows above $h_0$ occur.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:lift}, \eqref{eq:ophase} and the slope bound, the ordinary
+column estimates are $\floor{Y(n+1)+.5}$ from above and
+$\floor{Y(n)+.5}$ from below, just as for \eqref{eq:columns}. For
+$n\ge P_*$, \eqref{eq:better} gives instead
+\[
+ \floor{Y(n+.65)+.325},\qquad \floor{Y(n+.35)+.675}.
+\]
+Counting integers $n\ge M_0$ with $n+1\le X(y_j)$ or $n\le X(y_j)$
+gives the ordinary real bound $X(y_j)-M_0$ in the corresponding direction.
+
+For a Dirichlet zero in a row eligible for improvement,
+$j\le Y(n+2e)+e$. If $e\le.325$ the stronger estimate holds by the slope
+bound. Otherwise $n+.65<n+2e=I(t)<P_*\le X(y_j+\eta)$. Thus every
+contributor satisfies $n+.65\le X(y_j+\eta)$, including those below the
+parameter cutoff. This gives the upper count $X(y_j+\eta)-M_0+.35$.
+In a Neumann row with $y_j\le h_*$, all $n<P_*$ in the right block
+already meet the ordinary test. For the remaining columns use the stronger
+test, giving a lower count $X(y_j-\eta)-M_0-.35$. Substitute
+\eqref{eq:oF} in these bounds. The ordinary Dirichlet test excludes all
+higher rows.
+\end{proof}
+
+\subsection{A common lower bound on the saving}
+
+The linear row sum in \eqref{eq:orow} is $h_0^2-(h_0-q_0)^2$,
+$q_0=\floor{h_0+.5}$, so costs at most $1/4$ in either direction.
+For $F$ call area minus the prescribed sum the Dirichlet saving, and
+sum minus area the Neumann saving. Ordinary midpoint summation has the
+wrong sign for a Neumann saving. The two different eligibility conditions
+in Lemma~\ref{lem:shift} lead to a common estimate.
+
+\begin{lemma}\label{lem:hinge}
+Both savings on $F$ are bounded below by
+\begin{equation}\label{eq:saving}
+ \begin{split}
+ &\eta\big(F(0)-F(h_*)\big)-.25\big(F(0)-F(.325)\big)\\
+ &\qquad -.0875\big(F(0)-F(1.5)\big)
+           -.175\,\mathbf1_{\{h_*<.5\}}F(0).
+ \end{split}
+\end{equation}
+Without any shift one may always use $-.25(F(0)-F(.5))$.
+\end{lemma}
+\begin{proof}
+It suffices by piecewise linear interpolation and passage to the limit to
+check $F(y)=(z-y)_+$, $0\le z\le h_0$: the convex decreasing interpolants
+extended by zero are positive sums of these hinges. The ordinary midpoint
+area minus sum is $\dist(z,\Z)^2/2\le.25\min(z,.5)$, proving the fallback.
+The shifted rows are the first $q=\floor{h_*+.325}$ in Dirichlet and
+$q=\floor{h_*+.5}$ in Neumann. Write
+\[
+ B(z)=.25\min(z,.325)+.0875\min(z,1.5).
+\]
+For $z\le q$ the fully shifted formula applies. In Dirichlet the saving
+is at least $\eta(z-\eta/2)_+$ by completing the square, hence at least
+$\eta\min(z,h_*)-B(z)$. In Neumann it equals
+\[
+ \eta z+\eta^2/2-\dist(z+\eta,\Z)^2/2 .
+\]
+The loss relative to $\eta z$ is at most $.3375\min(z,.325)\le B(z)$,
+by checking the interval up to $.325$ and using distance at most $1/2$
+thereafter.
+
+For $z\ge q$ the shifted rows gain $\eta q$ over the midpoint rule.
+In Dirichlet $\eta\min(z-q,.675)\le B(z)$, also when $q=0$. In Neumann
+the remaining loss to cover is at most
+\[
+ \eta\min(z-q,.5)+\dist(z,\Z)^2/2.
+\]
+For $q\ge1$ this is at most $B(z)$: use convexity and the endpoints on
+$[1,1.5]$, then the bound $.2125$. For $q=0$ it is at most
+$B(z)+.175z$ by the same endpoint check at $0,.325,.5$ and the bound
+$.2125$ thereafter. Here $q=0$ in Neumann means precisely $h_*<.5$.
+\end{proof}
+
+\subsection{Grazing orders and the sum of the savings}
+
+Define
+\begin{equation}\label{eq:By}
+ \Delta_y=(3\pi yb/a^2)^{2/3},\qquad B_y=a^2\Delta_y S+9\sqrt a .
+\end{equation}
+If $\Delta_y\le v^2$, then
+\begin{equation}\label{eq:grazing}
+                      \Sum(F(0)-F(y))\le B_y .
+\end{equation}
+Indeed at $t=T-a^2\Delta_y$, if $t\ge t_*$, the squared radial integrand
+is at least $(a^2\Delta_y-(b^2-r^2))/a^2$ where the latter is positive:
+before dividing by $D$ use $m^2f^2(1/D-1/a^2)\ge0$. Integrating on
+$b^2-a^2\Delta_y\le r^2\le b^2$ with $dr\ge d(r^2)/(2b)$ gives
+$Y(I(t))\ge y$. Thus $X(y)\ge W_{\Delta_y}$ when this last width is
+positive. On the truncated graph $F(0)-F(y)\le W-W_{\Delta_y}$, also
+when $y\ge h_0$ or $W_{\Delta_y}=0$. Apply \eqref{eq:quad}. The bound
+divided by squared dilation can only improve as the size increases.
+
+\begin{proposition}\label{prop:right}
+At reference size the normalized sum of either saving on $F$, before
+charging the linear terms, is bounded below by the following $G_*$:
+\begin{equation}\label{eq:gain}
+ G_*=\begin{cases}
+ -\big(a^2(v+v^2)/2+4.5\sqrt a\big)/4,&0<v<1/8,\\
+ -B_{.5}/4,&1/8\le v<5/16,\\
+ .175 R_*-.25 B_{.325}-.0875 B_{1.5}
+   -.175\big(a(1-\sqrt{1-\rho_*})+1\big)^2,&5/16\le v<1,
+ \end{cases}
+\end{equation}
+where
+\begin{equation}\label{eq:Rstar}
+ \begin{aligned}
+ E_*&=(\tau+1.28\sqrt\tau)\log(2/v)+.375\tau,\qquad \tau=5f+40,\\
+ R_*&=b^2 S/2-4.5\sqrt a-1/4-2b/\pi-E_*,\\
+ \xi_*&=(3\pi/(2a))^{2/3},\qquad \rho_*=\xi_*+2\tau/b^2 .
+ \end{aligned}
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $v<1/8$ use the fallback in Lemma~\ref{lem:hinge}, $F(0)\le W-s$,
+\eqref{eq:quad} and $S\le1/v$. For $1/8\le v<5/16$ combine the fallback
+with \eqref{eq:grazing}. In the last range we use \eqref{eq:saving}.
+The hypotheses $\Delta_y\le v^2$ in the respective ranges, and
+$2\tau\le b^2$, $2\xi_*\le v^2$, $\rho_*<1$ in the last, are verified
+with outward bounds in Appendix~\ref{app:margins}.
+
+We first show at actual size that $\Sum(F(0)-F(h_*))\ge R_*$. By
+\eqref{eq:quad} and monotone rectangles for $h=H_a-H_f$, $h(0)\le b/\pi$,
+\[
+ \Sum(W-s-2h)\ge b^2 S/2-4.5\sqrt a-1/4-2b/\pi .
+\]
+Since $P_*\ge M_0$, the difference between $W-s-2h$ and $F(0)-F(h_*)$
+is at most $P_*-s-2(h-h_*)$. This follows by subtraction if $P_*<W$;
+otherwise $h_*=0$ and the assertion follows from $P_*\ge W$. By
+\eqref{eq:infinity} the last loss is exactly
+\begin{equation}\label{eq:tailsum}
+ \frac2\pi\int_b^\infty\left[\sqrt{\left(\frac{r^2}{D}
+         -\frac{m^2r^2}{D^2}\right)_+}
+  -\sqrt{\left(\frac{r^2}{D}-\frac{m^2r^2}{D^2}-\frac\tau D\right)_+}
+ \right]\dd r .
+\end{equation}
+For $b\le r\le2a$ the bracket has integral $\pi\tau/(2r)$ over real
+$m$ by the semicircle formula. It rises to one peak on the positive
+half-line, then falls, and its maximum is at most $\sqrt{\tau/D}$.
+Extending to all orders only increases the sum. The trapezoid error is
+at most half the total variation, hence at most twice this maximum.
+The resulting cost including $2/\pi$ is at most
+$(\tau+1.28\sqrt\tau)\log(2/v)$.
+
+For $r\ge2a$, $|m|<a$, each square root times $D$ is at least
+$r^2\sqrt{.75-\tau/(4a^2)}$. Since $\tau\le5a+40$ and $a\ge512$,
+rationalizing bounds the bracket by $\tau/(1.72r^2)$. This part costs
+at most $\tau(2a+1)/(1.72\pi a)\le.375\tau$. This proves the bound
+by $E_*$ in \eqref{eq:Rstar}.
+
+For the exception $h_*<.5$, put $z=\sqrt D$ in the action at
+$t=m^2+\tau$. The integrand in $dz$ is
+\[
+ \sqrt{\left(1-m^2/z^2-\tau/(z^2-f^2)\right)_+}.
+\]
+On $a^2(1-\xi_*)\le z^2\le a^2$ one has $z^2-f^2\ge b^2/2$. If
+$m^2\le a^2(1-\rho_*)$, the radicand is at least
+$(z^2-a^2(1-\xi_*))/a^2$. Integration as for \eqref{eq:grazing} gives
+$h_*\ge.5$. Moreover $F(0)\le W\le a-m$, the latter by replacing $M$
+by $1$ in the angular semicircle and integrating. Summing this linear
+majorant for $m\ge a\sqrt{1-\rho_*}$ by rectangles bounds the exceptional
+sum by $(a(1-\sqrt{1-\rho_*})+1)^2$. This proves \eqref{eq:gain} at
+actual size. Under dilation the leading quadratic terms scale exactly;
+the normalized subtractions do not increase, since $\tau$ grows at most
+linearly and $\Delta_y,\xi_*,\rho_*$ decrease. This proves the result
+at reference size as well.
+\end{proof}
+
+\section{Closing the estimates}\label{sec:tail}
+
+\begin{proposition}\label{prop:oblate}
+For $a\ge512$ and $b\ge2$ in case $\ob$, both $\Dcount-\volterm$ and
+$\volterm-\Ncount$ are at most $-70(a/512)^2$.
+\end{proposition}
+\begin{proof}
+At reference size $a=512$ the common normalized upper error is at most
+\begin{equation}\label{eq:margin}
+ L+\min(0,U_1,U_2,U_4,U_8,U_{16})+(2a+1)/4+.064a-G_* .
+\end{equation}
+Omit the $U_k$ when $v>.6$. Indeed Proposition~\ref{prop:left} treats
+the left columns, Proposition~\ref{prop:right} the nonlinear part of
+the right rows, and the linear cost is at most $1/4$ per order. The
+remaining $.064a$ covers \eqref{eq:area}. Appendix~\ref{app:margins}
+bounds \eqref{eq:margin} above by $-70.727$ on a cover of $[0,1]$ by
+$8192$ closed intervals. Neither the aspect ratio nor the actual major
+semiaxis is truncated.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:prolate} gives \eqref{eq:count} on the prolate side.
+On the oblate side use Lemma~\ref{lem:small} for $b\le2$, the compact
+index comparison of Appendix~\ref{app:compact} for $2\le b\le a\le512$,
+and Proposition~\ref{prop:oblate} otherwise. Dilate as in the introduction
+to obtain \eqref{eq:main}. Continuity of each eigenvalue in the semiaxes
+then includes the ball, without passing a discontinuous count to the limit.
+\end{proof}
+
+\begin{remark}[Partial triaxial consequences]
+For three scaled semiaxes $a\ge b\ge c$ the \emph{Dirichlet} count alone
+has the required bound when $c\le2$, by the box argument of
+Lemma~\ref{lem:small} with $a^2$ replaced by $ab$ (scale the lattice
+rectangles in the two long directions). Two further sufficient conditions,
+each independent of the other, are
+\[
+ \begin{aligned}
+ b\ge40,&\qquad 2b(b-c)/(9\pi)\le .0555b-2.06,\\
+ a\ge512,\quad c\ge2,&\qquad 2ac(a-b)/(9\pi)\le70(a/512)^2.
+ \end{aligned}
+\]
+Use inclusion in $(a,b,b)$ and \eqref{eq:largeP}, or in $(a,a,c)$ and
+Proposition~\ref{prop:oblate}, respectively. These are conditions at a
+single frequency, not an all-index theorem. In the ball pullback unequal
+transverse coefficients introduce $\partial_y^2-\partial_z^2$, which is
+half the sum of $(\partial_y\pm i\partial_z)^2$ and couples orders differing
+by two. Replacing both coefficients by their minimum loses a volume factor
+$b/c$ rather than a boundary-order error. The conjecture for general
+triaxial ellipsoids remains open.
+\end{remark}
+
+\appendix
+\section{Certificates for the turning-point phase}\label{app:phase}
+
+We give the arithmetic details of the finite parts of the proof. Each
+program in \texttt{verify/} checks inequalities on sets, not just at
+sample parameters. Appendix~\ref{app:run} specifies the executions. We
+distinguish a real variable from its stored integer by context: one unit
+of rounding means $1/S$ in real coordinates for the indicated scale $S$.
+Products and quotients rescale by $S$, with integer division toward zero
+in C++17. For nonnegative arguments truncation is downward; adding one
+unit gives an upper bound. For signed arguments the absolute truncation
+error is less than one unit. The routine \texttt{root} on an integer $n$
+returns $\floor{\sqrt{Sn}}$ by integer Newton iteration from a power of
+two above the root, stopping at the first nondecrease. The constants for
+$\pi$ are justified, for example, by the alternating expansions in
+\[
+  \pi=16\arctan(1/5)-4\arctan(1/239)
+\]
+through degree $23$ with next-term error:
+$3.14159265358979<\pi<3.14159265358980$.
+
+\subsection{The covered boxes}
+
+Both \texttt{phase.cpp} and \texttt{obphase.cpp} use $S=2^{26}$ and
+$\floor{S\pi}=210828714$. Variables \texttt{first}, \texttt{tube},
+\texttt{last} are closed intervals for $A,B,C$ in \eqref{eq:scale}.
+In the prolate case $u(g-u)=m^2 f^2$, so the scale equation gives
+\begin{equation}\label{eq:box}
+ m^2 B^3(B-A)=4(1-B)(B-C),\qquad 0\le A\le C\le B\le1 .
+\end{equation}
+Mode $0$ covers $m\ge1$. Reject only on failure of the order or of the
+necessary inequalities $B^3\le4(1-B)$ and
+$B^3(B-A)\le4(1-B)(B-C)$; the first follows since $B>A$ at positive
+focus and $B-C\le B-A$. For $m=0$, mode $1$ copies $B$ into $C$ at
+every entry, and mode $2$ fixes $B=1$. These are the alternatives
+$g=u$ and $u=0$. In the oblate run the order argument is zero, so no
+order-dependent rejection test fires. The box is
+$0\le B\le C\le A\le.4$, with the cap rounded up by at most one unit.
+This is the reversed order required for \eqref{eq:better}.
+
+At each entry clip only by the weak coordinate order. Start with $128$
+steps per unit of $x=\sqrt X$, doubling when needed up to $2048$.
+Early subdivision instead of doubling does not affect acceptance.
+Bisect a longest free interval at the integer midpoint with the common
+endpoint in both children, to depth at most $24$. The children cover the
+parent subject to the stated restrictions; both must pass. A box without
+a certificate at the last permitted refinement is a failure. We next
+justify the enclosures on which acceptance depends.
+
+\subsection{Propagation to the turn}
+
+Use the time $d\zeta=dX/T_X$ of \eqref{eq:scaled}. In the forbidden part
+$r_*=Z/R\ge0$ satisfies $dr_*/d\zeta=-U-r_*^2$. For constant forcing
+$k=-U\ge0$, its flow for time $t$ is
+\begin{equation}\label{eq:tanh}
+ r_*\longmapsto\frac{r_*+kd}{1+r_*d},\qquad
+ d=\frac{\tanh(\sqrt k\,t)}{\sqrt k},\qquad
+ \frac{t}{1+kt^2}\le d\le t,
+\end{equation}
+with the continuous value at $k=0$. The inequalities follow by
+differentiation. Scalar comparison orders the solutions in the forcing
+and the initial value. If $k\in[k_-,k_+]$, $t\in[t_-,t_+]$, a lower
+bound on $d$ is $t_-/(1+k_+t_-^2)$, rounded down as
+\texttt{short\_time}; the true effective time increases with $t$.
+For each extremal forcing the fraction is monotone in $d$, so evaluate
+at this lower bound and at $t_+$, or use the limiting flow $\sqrt k$ as
+the other endpoint for long or unbounded times. A nonpositive denominator
+lower bound is always treated by the latter rule.
+
+\paragraph{Prolate starting bound.}
+The forbidden interval is $-e_*<X<0$, $e_*=(1-B)/B$. The regular power
+solution has limiting impedance $\sqrt{-U(-e_*)}$, so the impedance never
+exceeds the maximum of $\sqrt{-U}$. For $B_{\min}\ge1/4$ bound its square
+by the maximum of
+\[
+ z(1-C_{\min}-C_{\min}z),\qquad 0\le z\le(1-B_{\min})/B_{\min}.
+\]
+Use the smaller of the vertex and the right endpoint, rounded up by at
+most one unit, omitting the vertex for $C_{\min}=0$. Loss just past a
+vertex is at most one unit; the four units inside the root cover this
+and product rounding. Otherwise $4$ bounds the impedance on the last
+two $X$ units. For $e_*\le3$ this follows from the maximum again; for
+$e_*>3$ flow from $X=-3$ to $-2$ for at least one time unit with forcing
+at most $3$, even from infinite impedance. The upper bound is then
+$\sqrt3\coth\sqrt3<4$ and remains valid. At $B=1$ use zero initial flux.
+
+For $N$ steps per unit, \texttt{impedance} takes the last $N/4$ cells.
+Their width is $\min(2,(1-B_{\max})/B_{\max})/(N/4+1)$ rounded down;
+use the length cap $2$ also at $B_{\max}=0$. They fit the common interval.
+At $z=-X$ use the two factors $z$ and $1-C-Cz$ separately at their
+extremal endpoints for $k_-,k_+$, and monotone endpoints of $T_X$ for
+the time bounds. The long-time rule is used for upper time at least
+one or the tested squared-time product with $k_+$ at least $1/2$.
+Otherwise both finite endpoints in \eqref{eq:tanh} are used. After each
+update allow $16$ units outwards and clamp the lower impedance to zero.
+Indeed numerator and denominator each have error less than one unit,
+the denominator is at least one in real coordinates, and the quotient is
+at most $5$ before the final truncation: the initial maximum is at most
+$4$, $\sqrt k\le2$, and at most $512$ pads accumulate. For the finite
+upper-time comparison the long-time test keeps $kt_+^2<1$ including
+rounding, so this comparison value too lies between the input and
+$\sqrt k$.
+
+\paragraph{Oblate starting bound.}
+The forbidden interval is $-(1-A)/A<X<0$. Start with the full impedance
+interval $[0,\infty]$, including the two parities. If $A_{\min}<1/4$ use
+only $-1\le X\le0$, which fits the whole box since $A\le.4$. Otherwise
+use the full interval, putting
+\[
+ -X=(1-A)(1-s^2)/A,\qquad d\zeta=\frac{2\sqrt{1-A}}{A B_X}\dd s,
+ \qquad 0\le s\le1 .
+\]
+Use $32$ equal cells in either coordinate. Bound the two factors of
+$-U$ separately and use the monotone factors of the time element,
+with $-X$ bounded above and below by \texttt{left}, \texttt{right}.
+Use the long-time rule above $1/2$. The first upper output is at most
+the reciprocal of the short effective time, by starting
+\eqref{eq:tanh} at infinity. A zero sentinel for an unbounded upper
+impedance gives the ray $(R,Z)=(0,1)$. Subsequent upper steps add
+$\floor{\texttt{upper}/S}+10$ units: the quotient lies between the
+input and $\sqrt k\le2$, with denominator at least one, so this covers
+the possible denominator error even at large impedance. The lower steps
+use the $16$-unit pad as before. To start the lower angle ray use
+$(1,\texttt{upper})$ in real coordinates or its rescaling to unit flux
+with height rounded down. The upper angle ray uses the lower impedance.
+
+\subsection{Allowed cells and comparison of lifted rays}
+
+The squared nodes of the $x$-grid are exact in the given scale. In the
+prolate case if $B_{\max}>7/8$ begin at $x=1/32$ instead of zero. For
+$x\le1$,
+\[
+ d\arc/dx=2x^2\sqrt{C_X/A_X}/B_X\le2
+\]
+by $A\le C\le B$. Thus the omitted arc is in $[0,2x]$ and
+$\theta\le\pi/2+\arc$ gives $Z/R\ge-\sqrt U\tan(1/16)\ge-\sqrt U/14$.
+The impedance does not increase before the first zero. These facts give
+the starting enclosure even at a singular turn.
+
+On each cell enclose $A_X,B_X,C_X$ by endpoint evaluation, reversing
+the parameter monotonicity at $X=1$. Bound $U$ by $k_-,k_+$ and the
+time $\int dX/T_X$ by $s_-,s_+$. In $\pr$ use the exact $X$ increment;
+in $\ob$ use the endpoints in $2x/(B_X\sqrt{A_X})$, also using
+$x/\sqrt{A_X}\le1$ for $x\le1$. Sum the products of time and $\sqrt k$
+outwards for the arc, capping the prolate upper arc increment by twice
+the $x$ increment up to $1$.
+
+The ordinary angle $\varphi=\arg(Z+iR)$ satisfies
+$d\varphi/d\zeta=\cos^2\varphi+U\sin^2\varphi$, nonnegative and
+nondecreasing in $U$. For constant $k$ the ray step for time $s$ is
+\begin{equation}\label{eq:ray}
+ (R,Z)\longmapsto(R+dZ,Z-dkR),\qquad d=\tan(s\sqrt k)/\sqrt k.
+\end{equation}
+For the lower comparison take $d=s_-$, $k=k_-$; for the upper take
+$d=s_+/(1-k_+s_+^2/2)$ rounded up, $k=k_+$. This uses
+$z\le\tan z\le z/(1-z^2/2)$ in the tested range. The upper bound on
+$k_+s_+^2$ is required to be at most $1/2$ in $\pr$ and $1/4$ in $\ob$;
+an excessive cell cannot yield a new test. These are angle comparisons
+on a lift, not cotangent comparisons across poles.
+
+\paragraph{Directed rounding of a ray.}
+In \texttt{Ray::propagate} the unnormalized coordinates have errors at
+most $1$ and $3$ integer units, since the input height has magnitude
+at most $2S$. Let $M$ be the maximum magnitude of the computed pair;
+the code checks $M\ge S/4096$. Normalize the computed pair to a vector
+$v$ with $\|v\|_\infty=S$, then truncate the divisions and add the bias
+\[
+ b_0=4+\floor{6S/M}
+\]
+in direction $(\operatorname{sgn}Z,-\operatorname{sgn}R)$ for the upper
+ray and oppositely for the lower (take either sign at a zero component).
+Here the signs refer to the computed output before division. In the
+coordinates of $v$ the unrounded step differs by at most $3S/M$ per
+component. By the determinant and scalar product, the tangent of the
+possible angular error is at most
+\[
+ \frac{3(S/M)\|v\|_1}{\|v\|_2^2-3(S/M)\|v\|_1},
+ \quad\text{whereas the outward tangent is at least}\quad
+ \frac{(b_0-1)\|v\|_1}{\|v\|_2^2+(b_0+1)\|v\|_1} .
+\]
+The second is larger by the bounds on $M$ and $\|v\|_\infty$. This
+proves the direction even near the axes.
+
+\paragraph{Following the lift.}
+In $\pr$ stop on a negative height of either ray. A step cannot skip
+the entire negative half-plane. Indeed the undisturbed step is a positive
+combination of the incoming ray and its quarter-turn in oscillator
+coordinates. From positive height a first crossing requires negative
+flux. If it occurs, the outgoing negative flux has magnitude at least
+that of the incoming flux, while the negative height has magnitude at
+most $d$ times that flux magnitude. The tested $s_+\le64$ gives $d\le86$;
+the rounding rotation is less than $.001$ by the preceding estimates.
+It cannot introduce a second crossing. A slightly backward lower ray
+near zero causes no problem since both heights are tested. Thus the
+upper bounds retained in the prolate run are taken no later than the
+first zero.
+
+In $\ob$ propagate from $0$ to $5/2$. On negative height with negative
+flux reverse both signs and add $\pi$ to the lift. Each step advances
+by less than one radian including the bias: for $x\le1$ use
+$s_+\le2/(128\cdot.599)$ up to rounding and $U\le1$; above $1$ use
+$s_+\le5/128$ up to rounding and $U\le6.25(1+.401\cdot5.25)<20$.
+The comparison time is at most $1.15s_+$ plus two units. The inverse
+step has absolute row sums at most $2$, so the rounding rotation is
+less than $10^{-5}$. A lower ray biased backwards past zero with
+positive flux keeps a small negative representative; even $5120$ such
+errors cannot reach the preceding negative-flux quadrant. For the total
+forward rotation, an upper bound is
+\[
+ 2/.599+1.15\int_1^{2.51}2x\,x^2\big(1+.401(x^2-1)\big)\dd x+1<65 .
+\]
+Here the extended upper endpoint covers the right sums and the final
+unit covers rounding. Thus at most $22$ copies of the truncated $\pi$
+are used. Checkpoints with nonpositive converted height are skipped.
+
+\subsection{The checkpoint inequalities}
+
+Test $x=1,9/8,\ldots,12/8$ in $\pr$ and $1,9/8,\ldots,5/2$ in $\ob$.
+Convert to $(\sqrt U R,Z)$ by outward rounding of height according to
+the sign of the flux. The expression \texttt{peak} bounds $G$ above by
+\eqref{eq:G}, using upper numerator factors and lower denominator factors;
+\texttt{bottom} in the oblate end test does the reverse. For $\pr$ use
+\eqref{eq:bracket}; for $\ob$ use
+\begin{equation}\label{eq:otests}
+ \psi-\arc\le E_\infty\le
+ \min\big(\theta-\arc+G\cos^2\theta,\ \psi-\arc+5G/6\big).
+\end{equation}
+The last inequality follows by integration of
+$0\le-\dot G-G^2\le-5\dot G/6$. For the ordinary upper expression first
+increase $\theta$ with the true $G\le1/2$ held fixed, since
+$\theta+G\cos^2\theta$ is then nondecreasing. Only then replace $G$ by
+its upper bound. The sheared angle
+$\arg(Z+G\sqrt U R+i\sqrt U R)$ increases in the input angle and
+decreases in $G$; use \texttt{peak} on the lower ray and \texttt{bottom}
+on the upper. The best upper and lower certificates may be retained
+from different checkpoints.
+
+The function \texttt{angle} uses quadrant symmetry, reciprocal reduction
+and, for a quotient above $2/5$, subtraction from $\pi/4$. The resulting
+argument is at most $.429$. The degree-$21$ alternating arctangent series
+has next term below one unit. Each quotient loses less than one unit,
+the $\pi/4$ transformation amplifies the input error by at most two,
+and the Horner errors including the squared-argument error total less than
+$4/(1-.429^2)$ units before the last product. With the rounded angular
+constants the angle error is under $20$ units. The pads are $50$ units
+in $\pr$ and $60$ in $\ob$, covering final divisions and the lifts.
+The extra $10$ in the ordinary upper estimate covers the squared cosine
+calculation: the normalized sum of squares is at least one up to the
+directed rounding, and at prolate checkpoints a crude upper bound for
+\texttt{peak} is $1.13$. For the oblate test $T_X\le X^{3/2}$ and
+$C\le.401$ give the analogous bound $1.41$ including rounding;
+the same pad covers the two squares, product and division. Thresholds
+are rounded inward (two units added on positive lower tests). This
+proves the phase comparisons used in Propositions~\ref{prop:pphase}
+and~\ref{prop:oright} upon the successful executions of
+Appendix~\ref{app:run}.
+
+\section{Prolate row certificates}\label{app:rows}
+
+\subsection{Closed rectangles and monotone quadrature}
+
+The program \texttt{rows.cpp} uses $S=2^{24}$, $\floor{S\pi}=52707178$.
+A \texttt{Cell} is a closed rectangle $[b_-,b_+]\times[v_-,v_+]$,
+$v=b/a$. Normalize counts by $a$, so $1/a=v/b$ is bounded even on the
+edge $v=0$. With $\mu=m/b$, $L=(t-m^2)/a^2$ the two quantities
+$\pi Y(I(t))/b$ and $I(t)/a$ are respectively
+\begin{equation}\label{eq:rowintegrals}
+ \begin{split}
+ &\int_0^1\sqrt{\left(1-\frac{\mu^2}{x^2}-\frac L{1-v^2+v^2x^2}\right)_+}\dd x,\\
+ &\frac2\pi\int_0^{\pi/2}\sqrt{\left(L-(1-v^2)\cos^2\vartheta
+                         -v^2\mu^2\cot^2\vartheta\right)_+}\dd\vartheta .
+ \end{split}
+\end{equation}
+These follow from \eqref{eq:prarc} and \eqref{eq:action}. Both integrands
+increase in the integration coordinate. The radial one decreases in $L$,
+the angular one increases. The first at $L=0$ gives $\pi H/b$, the
+second at $L=1-\mu^2$ gives $W/a$.
+
+Use $256$ equal subintervals for the direct counts and $512$ for the
+transition. In \texttt{prepare}, upper sums use right endpoints, $b_+$,
+$v_-$ in the radial integrand and centrifugal term, and $v_+$ in the
+remaining angular term. Reverse these choices for lower sums, using left
+endpoints. For the stored $\sin^2\vartheta$ allow $64$ units in each
+direction, clamping to $[0,1]$. Indeed the argument error is below two
+units, the squared argument error below eight, and the alternating sine
+series through degree $17$ has next term below one unit. Starting with
+error at most $2$, the term error at even $j=2,4,\ldots,16$ is at most
+\[
+                  (2.47 e_{\rm prev}+16)/(j(j+1))+1.
+\]
+The first bound is below $5$, the second below $3$, the later ones below
+$2$. Summing, squaring and rounding gives the stated pad.
+
+In the upper direction \texttt{square}, \texttt{speed},
+\texttt{centrifugal} bound $\mu^2,v_-^2,\mu^2 v_-^2$ downwards (using
+$b_+$), and \texttt{shape} bounds $v_+^2$ upwards. Consequently
+\texttt{radial} bounds $1-\mu^2/x^2$ above, \texttt{factor} bounds the
+reciprocal of $1-v^2+v^2x^2$ below, and \texttt{angular} bounds the
+entire angular subtraction below. Reverse the roundings in the lower
+direction, with a unit added or subtracted at truncated operations as
+appropriate. At zero sine the lower angular contribution may be dropped
+since $L\le1$; the upper sine bound is positive. A zero left radial
+endpoint can also be dropped. In the upper sum $x\ge1/512$, so no positive
+term is lost at the denominator test. A reciprocal capped at integer
+$2^{36}$ is safe as a lower bound; in the opposite direction discard
+that cell's lower contribution on reaching the cap. In \texttt{yvalue}
+one may stop the descending scan on a nonpositive radical: for an upper
+sum use monotonicity of the true integrand, and for a lower sum discarding
+terms is safe. Add one unit to square roots and to the final average in
+the upper direction.
+
+\subsection{Inverting and counting}
+
+For \texttt{xvalue} bisect in $L$ against the target $\pi y_j/b$. For an
+upper bound decrease the high endpoint only when the upper radial integral
+is below the lower target. For a lower bound raise the low endpoint only
+on the reverse certified test. Evaluate the angular sum at the resulting
+high or low endpoint respectively. The stopping width $1/4096$ is not
+used as an error estimate. Start with $[0,1]$ in the direct tests. For
+the next, higher row the previous high endpoint remains an upper bound
+in the upper search and is merely a search limit in the lower one. Test
+the height at $L=0$ against the target in the same directions. Thus an
+upper row is omitted only when impossible and a lower row is used only
+when guaranteed. Iterate to $m<b_+$ above and $m<b_-$ below.
+
+For each charged row, \eqref{eq:columns} gives the integer upper and
+lower estimates
+\[
+ \max(0,1+\floor{X-2\delta+.05}),\qquad
+ \max(0,\ceil{X-2d}),\qquad X=X(y_j).
+\]
+Let $r_-,r_+$ here denote outward bounds for $1/a$, and $w$ the directed
+bound on $X/a$. For Dirichlet use the smaller of
+$w+(1.05-2\delta)r_+$ and the upper integer estimate at $X=w/r_-$
+multiplied by $r_+$. Omit the latter if $r_-=0$. For Neumann use the
+larger of $w-2d r$ (take $r_+$ for $d>0$, $r_-$ otherwise) and the lower
+integer estimate at $X=w/r_+$ multiplied by $r_-$. Two units cover
+truncation in the linear estimates. In the upper integer estimate add
+$100$ in hundredths of a scaled unit to the truncated quotient in those
+units before the floor; in the lower one take the ceiling after flooring
+the quotient. These rules include a zero lower reciprocal without dividing
+by it.
+
+In Neumann order zero also take the maximum with Lemma~\ref{lem:small},
+using both the integer bound and $2/\pi-1/a$. For $b_-<16$ take, within
+each order, the maximum with the ball estimate in Appendix~\ref{app:jacobi}
+at radius $b_-$, using axial stretching. Compare the resulting weighted
+sum with $2b^2/(9\pi)$, at $b_-$ rounded down in the Dirichlet check and
+at $b_+$ rounded up in Neumann. Thus the comparison is across opposite
+corners of a whole rectangle.
+
+\subsection{The Neumann transition}
+
+In mode \texttt{B}, for $48\le b\le96$, check a lower bound on
+\begin{equation}\label{eq:bridge}
+ \frac1a\Sum\left[(1/4+d/2)F(1/2-d)-(1/4-d/2)F(0)-(H-q)^2\right],
+ \qquad q=\floor{H+.5+d}.
+\end{equation}
+This is the right side of \eqref{eq:prows} before the variation cost.
+Let \texttt{low}, \texttt{high} enclose $H$. The upper angular estimate
+at an upper bound on $1-\mu^2$ gives \texttt{full} for $W/a$ (target
+zero leaves the limit unchanged). Subtract a lower bound on $2H/a$ for
+\texttt{outer}, an upper bound on $F(0)/a$. If the order or first row
+is not guaranteed use zero for \texttt{inner}; otherwise subtract an
+upper bound on $2(H-1/2+d)/a$ from the lower $X(1/2-d)/a$ and take the
+maximum with zero. This bounds $F(1/2-d)/a$ below. Evaluate $q$ at the
+two height endpoints; the two crossed differences bound $|H-q|$, as
+does $.66$. Three units per summand cover the last signed division and
+the squared difference times the upper reciprocal. An order straddling
+$m=b$ includes its possible zero contribution. Compare the result in
+integer units with $\floor{13S/10}$, giving at least $1.3-1/S$.
+
+Each run starts with one rectangle per unit $b$ interval and $0\le v\le1$.
+A failed rectangle is bisected in $b$ if $b_+-b_->b_-(v_+-v_-)$, in
+$v$ otherwise, using the integer midpoint. Both closed children must pass.
+The depth bounds are $18,18,15$ for the three runs in order. This proves
+the finite comparisons used in Proposition~\ref{prop:prolate}.
+
+\section{Auxiliary ball and disk counts}\label{app:jacobi}
+
+We justify two lower bounds without a table of Bessel zeros. For spherical
+degree $l\ge m$ at radius $b$ take the infinite tridiagonal matrix with
+diagonal and successive links
+\begin{equation}\label{eq:ballmatrix}
+             l,\ 2l+3,\ 2l+5,\ldots;\qquad -b .
+\end{equation}
+Its negative index counts the radial Neumann frequencies strictly below
+$b$ for the unit ball, including zero for $l=0$. For the unit disk in
+order $m$ at frequency $a$ the analogous Dirichlet matrix is
+\begin{equation}\label{eq:diskmatrix}
+            2(m+1),\ 2(m+2),\ldots;\qquad -a .
+\end{equation}
+
+Indeed the square-summable solutions of the respective tail recurrences
+are proportional to
+$(j_l(b),j_{l+1}(b),\ldots)$ and $(J_{m+1}(a),J_{m+2}(a),\ldots)$.
+For completeness, the regular Bessel series
+\[
+ J_\nu(x)=\sum_{q=0}^\infty
+ \frac{(-1)^q(x/2)^{2q+\nu}}{q!\,\Gamma(q+\nu+1)},\qquad
+ j_l(x)=\sqrt{\pi/(2x)}\,J_{l+1/2}(x)
+\]
+gives factorial decay in order and, term by term,
+$J_{\nu-1}+J_{\nu+1}=2\nu J_\nu/x$ and
+$xj'_l=lj_l-xj_{l+1}$ (see also \cite[Chs.~10, 14]{DLMF} for the
+classical recurrences used here and below). Uniqueness follows from the
+constant discrete Wronskian. Thus the first equations are $b j_l'(b)=0$
+and $J_m(a)=0$, precisely the radial boundary conditions by the regular
+equations in polar coordinates. Both matrices have compact resolvent by
+diagonal growth. Divide by the positive radius: the derivative of the
+diagonal is negative on every kernel vector in quadratic form, and the
+links are constant. Each crossing therefore adds one negative eigenvalue.
+For small positive radius the index is zero except for $l=0$, when it is
+one by the first two entries and positivity of the principal tail. This
+proves the count statements.
+
+Compression lowers a negative index. For a finite tridiagonal with
+diagonal $d_j$ and links $c_j$ eliminate by pivots
+\begin{equation}\label{eq:pivot}
+ p_1=d_1,\qquad p_j=d_j-c_j^2/p_{j-1}.
+\end{equation}
+If each pivot is rounded upwards, replacing zero by one unit, these are
+the exact pivots of a matrix with nonnegative diagonal additions: absorb
+each new rounding in that row before elimination. Thus the number of
+negative pivots is a lower bound by congruence. Rounding down and replacing
+zero by minus one likewise gives an upper bound. This reasoning needs
+no monotonicity of the recurrence through poles.
+
+In \texttt{rows.cpp}, \texttt{ball} uses scale $2^{24}$, degrees
+$m\le l<b$ and tail ranks through $48$ (diagonal $2j+1$ at rank $j>l$).
+In \texttt{oblate.cpp} the scale is $2^{20}$, degrees $0\le l<b$ have
+weight $2l+1$ and ranks run to $j<2b+20$. Omitted degrees can only
+decrease the count. In both cases add one unit to the first pivot and
+after each truncated division in \eqref{eq:pivot}, resetting zeros upwards.
+
+For the flat oblate check, \texttt{flat} in \texttt{margins.py} uses
+$a=j/16$, $0\le j<896$. Compress \eqref{eq:diskmatrix} through diagonal
+$2\cdot96$ and use scale $2^{20}$ for orders $0\le m\le\floor a$.
+Subtract the Python floor quotient, even for a negative divisor, and
+replace zero by one. This rounds up. Compare the larger of this weighted
+disk count and $1+2\#\{m\ge1:m(2m+3)\le a^2\}$ at the left endpoint
+with $4((j+1)/16)^2/(9\cdot3.14159)$ at the right. The successful integer
+comparisons prove the flat bound in Lemma~\ref{lem:small}.
+
+\section{The compact oblate comparison}\label{app:compact}
+
+This part uses the separated forms of Lemma~\ref{lem:sep} but none of
+the phase enclosures. We show how \texttt{oblate.cpp} proves
+\eqref{eq:count} throughout $2\le b\le a\le512$ by upper and lower
+indices of finite matrices.
+
+\subsection{Cover and corner tests}
+
+Take grid $g=4$, integer coordinates $F=gf$, $j=gb$ at the nodes, so
+$a=\sqrt{F^2+j^2}/g$. Start with focal strips $[F_-,F_+]$ of width eight
+in $F$, and cells $[j,j+1]$ starting at $2g$ with
+$F_-^2+j^2<(512g)^2$. A failed strip is bisected down to width one;
+failure at that width terminates the computation unsuccessfully. Both
+semiaxes are nondecreasing in both coordinates, so an upper Dirichlet
+count $D_+$ at the upper corner and a lower Neumann count $N_-$ at the
+lower corner suffice if
+\begin{equation}\label{eq:corner}
+ \begin{aligned}
+ 9(355/113)g^3D_+&\le2(F_-^2+j^2)j,\\
+ 9(314159/100000)g^3N_-&\ge2(F_+^2+(j+1)^2)(j+1).
+ \end{aligned}
+\end{equation}
+The rational factors bound $\pi$ above and below. This covers the whole
+interior of the reference circle in the stated range; its rim is also
+covered by Proposition~\ref{prop:oblate}.
+
+For each right focal endpoint the array length reaches the first node on
+or outside the circle over the \emph{left} endpoint. Hence the preceding
+array is long enough, and a midpoint array on bisection uses the left
+array's length. Each positive focal array computes counts for all radial
+prefixes. The fictitious zero-focus array supplies no Neumann modes and is
+never used for a Dirichlet upper bound. At every lower corner also use
+the inscribed ball lower count of Appendix~\ref{app:jacobi}, by stretching
+the two long axes, and at least three if $a^2\ge5$, from $1,x_1,x_2$
+whose nonconstant quotients are $5/a^2$. These are alternatives, not
+additive counts.
+
+\subsection{Angular truncation and inertia}
+
+At fixed $F>0$ write $\lambda=t+f^2$ locally and $U=1024$. The operator
+for $\lambda$ is the spherical operator plus $f^2(1-\eta^2)$. In the
+normalized associated Legendre basis the multiplier $\eta$ connects
+degrees $l-1,l$ by
+\[
+ c_l=\sqrt{\frac{l^2-m^2}{(2l-1)(2l+1)}},\qquad c_m=0,
+\]
+by the three-term recurrence with the $L^2$ norms. Thus in each parity
+$l=m+\text{parity},m+\text{parity}+2,\ldots$, the diagonal and link to
+degree $l-2$ are
+\begin{equation}\label{eq:legendre}
+ l(l+1)+f^2(1-c_l^2-c_{l+1}^2),\qquad -f^2 c_l c_{l-1}.
+\end{equation}
+The array \texttt{Angular} stores the floors of the diagonal scaled by
+$U$ and the square of the link scaled by $U$ (that is, $U^2$ times the
+link square, floored).
+
+Let $b_{\max}$ be the largest radial endpoint in this array and
+$D_{\max}=f^2+b_{\max}^2$. Only $m<\sqrt{D_{\max}}$ and
+\begin{equation}\label{eq:limit}
+ \lambda<\Lambda/U,\qquad
+ \Lambda=\floor{U(D_{\max}+m^2 f^2/D_{\max})}+1
+\end{equation}
+are needed. Indeed the radial potential is $\lambda-D-m^2f^2/D$.
+The function $D+m^2f^2/D$ is convex; for $m<f$ its maximum is at the
+right endpoint, and for $m\ge f$ the angular eigenvalue exceeds the
+left endpoint value $m^2+f^2$. A nonnegative potential here is not
+identically zero, so contributes no nonpositive direction. In both
+parities also use
+\[
+ \lambda\ge\min_{0<x\le1}(m^2/x+f^2x)=
+ \begin{cases}2mf,&m\le f,\\m^2+f^2,&m>f.\end{cases}
+\]
+
+For an upper count cut after the first retained degree $l$ with
+$(l+2)(l+3)\ge\Lambda/U+f^2/2$. Drop the link and subtract $f^2/2$
+from both adjacent diagonals. This lowers the form: the link magnitude
+is at most $f^2/2$ by centering $1-\eta^2$ about $1/2$. The tail is now
+at least $\Lambda/U$ by nonnegativity of the compressed potential. Thus
+the lowered finite matrix gives lower angular eigenvalue bounds below
+the limit. For upper eigenvalue bounds just compress without subtraction;
+the code restores the last diagonal adjustment $Uf^2/2$, exact on this
+grid.
+
+At a tested integer energy subtract it from the scaled diagonals. For
+the lowered matrix use the first floored diagonal, then subtract from
+each floored diagonal the truncated quotient of the stored link square
+by the preceding pivot and one additional unit. Replace a zero pivot by
+$-1$. For the compression add one unit on the first row and two units
+on subsequent rows instead of subtracting one, resetting zeros to $1$.
+Indeed for an integer divisor of magnitude $p$ the quotient made with
+a floored numerator and truncated toward zero has error strictly less
+than one even for the true numerator: the discarded integer remainder
+is at most $p-1$. Therefore \eqref{eq:pivot} with its diagonal-perturbation
+argument applies. The results bound from above and below, respectively,
+the number of angular eigenvalues strictly below the test.
+
+Take as many zero-based ranks as the lowered count at $\Lambda$.
+Bisect from $0$ to $\Lambda$ to width at most eight integer units. Raise
+a lower bound only on certifying at most the rank below the test, and
+lower an upper bound only on certifying more than the rank below it.
+No monotonicity of rounded counts is necessary. Combine the former with
+the elementary lower bound. For Neumann omit a rank if its upper bound
+was not reduced below $\Lambda$; when $F<g$ omit these Neumann trials
+altogether. Such omissions are harmless for a lower count.
+
+\subsection{Radial comparison on a unit cell}
+
+Set $W=\sqrt D R$. Integration by parts in \eqref{eq:radform} gives
+\begin{equation}\label{eq:Wform}
+ \int_0^b(|W'|^2-q|W|^2)\dd r-\frac b{b^2+f^2}|W(b)|^2,
+ \qquad q=1-\frac\lambda D+\frac{(m^2-1)f^2}{D^2} .
+\end{equation}
+The initial parity is unchanged; the boundary term vanishes in Dirichlet.
+Lowering $\lambda$ lowers this form, raising it raises the form. Rescale
+the coordinate by $g$ and divide the form by $g$. On each unit cell the
+potential and the boundary coefficient to subtract at node $j$ are now
+\begin{equation}\label{eq:potential}
+ V(z)=g^{-2}-\lambda/z+(m^2-1)F^2/z^2,\qquad
+ z=F^2+(gr)^2,\qquad j/(F^2+j^2).
+\end{equation}
+Use scale $S=2^{28}$. At an endpoint compute $SV$ by two divisions:
+store $(m^2-1)F^2S/256$ exactly, divide by $z$ and multiply by $256$,
+then subtract from $S\lambda$ and divide by $z$. The absolute error is
+below $1+256/z$ units, covered by $3+\floor{256/z_{\rm left}}$.
+At zero the simplified formula avoids the intermediate division. The
+maximum is at an endpoint. For the minimum also test an interior
+stationary point $\lambda z=2(m^2-1)F^2$, using
+$g^{-2}-\lambda^2/(4(m^2-1)F^2)$ rounded down with three units of
+slack. For an upper potential one may raise to at least $-1/4$ and trim
+to at most $g^{-2}$, since the angular lower bound is at least $m^2$.
+
+\begin{lemma}[Two cell inequalities]\label{lem:cell}
+Let $v$ interpolate endpoint values $A,B$ linearly on $[0,1]$ and write
+$\mathcal Q_V(w)=\int_0^1(|w'|^2-V|w|^2)\dd x$. For a constant upper
+potential $V\in[-1/4,1/16]$ and $w$ with those endpoints,
+\begin{equation}\label{eq:cellD}
+ \mathcal Q_V(w)\ge\int_0^1 |v'|^2\dd x-
+                       (V+3V^2/32)\int_0^1 |v|^2\dd x .
+\end{equation}
+For a constant lower potential $V>0$ the trial
+$w=v+V(A+B)x(1-x)/4$ satisfies
+\begin{equation}\label{eq:cellN}
+ \mathcal Q_V(w)\le\mathcal Q_V(v)-V^2|A+B|^2/48 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \eqref{eq:cellD} split off the zero-trace remainder. Completing the
+square with the unit Dirichlet Laplacian $D_0$ gives the lower bound
+$\mathcal Q_V(v)-V^2\langle v,(D_0-V)^{-1}v\rangle$. As $D_0\ge\pi^2$
+and, by two integrations,
+\[
+ \langle v,D_0^{-1}v\rangle=|A+B|^2/48+|A-B|^2/720\le\|v\|^2/12,
+\]
+the resolvent expression is at most $\|v\|^2(1-1/(16\pi^2))^{-1}/12
+\le3\|v\|^2/32$. For \eqref{eq:cellN} expand the trial energy. The
+cross derivative vanishes, the bubble derivative costs $V^2|A+B|^2/48$,
+the potential cross term saves twice this, and the remaining potential
+term is nonpositive.
+\end{proof}
+
+For the upper index, round $S(V+3V^2/32)/6$ up to \texttt{mass}. The
+cell matrix has diagonals $S-2\,\texttt{mass}$ and link
+$-S-\texttt{mass}$ by the linear mass matrix. Nodal values map a negative
+subspace injectively into a negative subspace of this lower matrix, by
+\eqref{eq:cellD}. For the lower index use linear trials when $V\le0$ and
+\eqref{eq:cellN} otherwise. Round $SV/6$ down for \texttt{mass} and
+subtract $\floor{SV^2/48}$ from both diagonals and the link for the
+positive-potential trial. The matrix now majorizes trial energy. If the
+lower potential is below $-1$, use the identically zero trial on the cell,
+fixing both nodes. Thus the preceding prefix ends at a fixed zero and
+the next active block starts at a fixed zero (the \texttt{fixed} flag).
+The trials are continuous and determined injectively by the free nodes.
+
+For each prefix eliminate the nodes before the right endpoint by
+\eqref{eq:pivot}, rounding down for the upper index and up for the lower
+index, including the unit adjustments and zero replacements. The Dirichlet
+prefix stops there. For Neumann append a temporary final pivot using just
+the last cell and subtracting $\floor{jS/(F^2+j^2)}$; round its Schur
+correction upwards in the pivot. This can only raise the trial matrix
+and does not change the elimination for later prefixes. A negative trial
+index suffices for a nonpositive lower count. Sum these bounds with the
+azimuthal multiplicities and apply \eqref{eq:corner}. The execution in
+Appendix~\ref{app:run} closes every strip. All bounds use integers,
+including signed $128$-bit intermediates for certain products.
+
+\section{Rational checks on oblate parameters}\label{app:margins}
+
+The program \texttt{margins.py} uses integers, \texttt{isqrt} and
+\texttt{Fraction}. The scale for elementary functions is $P=10^9$.
+For a nonnegative rational $x$, use $\lfloor\sqrt{\floor{P^2x}}\rfloor/P$
+below and add $2/P$ above. The cube-root upper bound is found by bisection
+on integers from zero to $P$ with an exact final cubing test. Use
+$3.14159<\pi<3.14160$.
+
+\subsection{The left phase integral}
+
+We specify the finite comparison for \eqref{eq:losstable} independently
+of any spectral calculation. For each column of the table let $p$ be its
+first entry and $c$ its second. Cover $s_1$ by the $64$ intervals
+$[l,h]=[i/64,(i+1)/64]$. From $v^4s_1\le p$ use $V=1$ for $l\le p$,
+otherwise the double upper square root of $p/l$. For $j=0,\ldots,63$ let
+\[
+ x=(j/64)^2,\quad y=1-x,\quad L=y+lx,\quad H=y+hx,
+ \quad d=(1-V^2)lx/L .
+\]
+Since $s_1/(y+s_1x)$ increases in $s_1$, $d$ is a lower bound on
+$\delta_1$. At the node, $5H-3+h+h/H$ is an upper bound on the shape
+factor in \eqref{eq:loss}. A negative shape factor contributes zero.
+By the monotonicity in $u$ proved there, it suffices to verify
+\begin{equation}\label{eq:leftcheck}
+ \frac{V}{256}\sum_{j=0}^{63}\sqrt{y/L}^{\,\mathrm{up}}
+ \left[(1-d)(5H-3+h+h/H)-4d(1+l/L)\right]_+
+ \le\frac{3.14159\,c}{2}.
+\end{equation}
+Here the superscript denotes the upper square-root operation, not a
+power. These are exactly the $7\cdot64$ rational comparisons of
+\texttt{left\_phase}. In particular no numerical differentiation of
+the momentum and no sample of an oscillating solution enters this check.
+
+\subsection{Elementary functions and the ratio cover}
+
+For \texttt{atan\_bounds} use reciprocity and subtraction from $\pi/4$ to
+reduce to arguments at most $1/2$. The degree-$31$ alternating series
+has next term below one unit. Truncating the argument costs at most one
+unit in the function; recurrent odd-power errors relative to the truncated
+argument are at most $1/(1-1/4)$ units, and each final division costs
+less than one. The pad is $100$ units. In \texttt{log\_bounds} use
+$\log x=2\operatorname{artanh}((x-1)/(x+1))$ for $1\le x\le7$; the
+argument is at most $3/4$. After degree $81$ the remainder is at most
+\[
+              \frac{2(3/4)^{83}}{83(1-9/16)}.
+\]
+Argument truncation, the analogous geometric power errors and division
+errors together with this remainder are below the $1000$-unit pad.
+The same series at $1/3$ gives $\log2<.69315$. For the logarithms in
+\eqref{eq:B}, the stated bounds follow by comparison with the exponential
+series through degree $40$, bounding its tail by twice the next term at
+each of the four fixed arguments.
+
+In \texttt{check} use $a=512$ and all closed intervals
+$[l,h]=[i/8192,(i+1)/8192]$, $0\le i<8192$, of $v$. The following
+rules specify the interval evaluation of \eqref{eq:margin}.
+\begin{itemize}
+\item Bound $f$ below at $h$, above at $l$, using the directed roots of
+$a^2(1-v^2)$ (compute the root before multiplying by $a$). Use upper
+$f,n_f$ throughout \eqref{eq:L}. For \eqref{eq:Uk} require $h\le.6$,
+bound $\beta$ above with upper $b$ and lower $f$, and $\alpha$ below
+with lower $b$ and upper $f$. Use upper factors in positive terms and
+lower squares in subtractions. In $Z$ use the smaller of the two upper
+bounds if the lower $\alpha$ is positive, and just the polynomial one
+otherwise. Upper bounds for $\log(512/k)$ in hundredths are
+$624,555,486,416,347$, respectively, by the bound on $\log2$. Take the
+minimum of zero and the available upper bounds for $U_k$.
+\item For the first case in \eqref{eq:gain} use $h$ in both powers of
+$v$. In the middle case bound the logarithm in $S$ above by
+$\log(1/(2l))+1.3863\ge\log(2/l)$, and use the lower $f$ in $a/f$.
+For $v\ge5/16$ bound the logarithm of $(a+f)/b$ and the prefactor $a/f$
+separately. Also intersect with $1\le S\le1/v$, using just these bounds
+if the lower $f$ vanishes. In $R_*$ use lower $b^2S$ and upper $b$, $\tau$
+and $\log(2/l)$ for the subtractions.
+\item In $B_y$ use upper $b$ in the cube root of $(3\pi y b/a^2)^2$.
+Check $\Delta_y\le l^2$ for $y=.5$ in the middle case and for
+$y=.325,1.5$ in the last case. In the last case use upper $\tau,\xi_*$
+and lower $b$ in $\rho_*$. Check $2\tau\le (al)^2$, $2\xi_*<l^2$ and
+$\rho_*<1$ before using the lower square root of $1-\rho_*$. The
+breakpoints $1/8,5/16$ are mesh boundaries; a strip meeting $.6$ need
+not use the optional improvement.
+\end{itemize}
+The maximum of the resulting rational upper errors, multiplied by $1000$
+and rounded up, is $-70727$, attained at strip $4032$ (zero-based).
+This proves the comparison in Proposition~\ref{prop:oblate} on the full
+continuum, not by interpolation between tested ratios.
+
+\clearpage
+\section{Reproduction of the finite comparisons}\label{app:run}
+
+The accompanying \href{https://github.com/zxcipo753/polya-conjecture-3d-spheroids-dirichlet-neumann}{source repository}
+contains the six files in \texttt{verify/}. No input tables are required.
+From that directory run \texttt{sh verify.sh}. The driver sets the
+thread counts to one, unsets \texttt{PYTHONOPTIMIZE}, uses a fresh
+temporary directory for executables, stops on error and removes those
+executables on exit. Use Clang with the signed 128-bit integer extension
+and the undefined-behavior sanitizer (UBSan), and Python with assertions
+enabled. The following is the computational sequence, writing executable
+names relative to their temporary directory for brevity:
+\begin{small}
+\begin{verbatim}
+set -eu
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+unset PYTHONOPTIMIZE
+for src in phase rows obphase; do
+  clang++ -O2 -std=c++17 -Wall -Wextra -fsanitize=undefined \
+    -fno-sanitize-recover=all "$src.cpp" -o "$src"
+done
+for mode in 0 1 2; do ./phase "$mode" 24; done
+./obphase 0 175 325 400
+python3 margins.py
+./rows D 256 2 40 18
+./rows N 256 2 48 18
+./rows B 512 48 96 15
+clang++ -DMESH=4 -O3 -std=c++17 -Wall -Wextra -fsanitize=undefined \
+  -fno-sanitize-recover=all oblate.cpp -o oblate
+./oblate 512 8
+printf '%s\n' 'PASS spheroid checks'
+\end{verbatim}
+\end{small}
+The prolate phase runs accept $9077,181,54$ leaves in $20995,361,107$
+attempts, respectively. The oblate phase run accepts $5318$ in $10635$
+attempts. The Python program checks \eqref{eq:leftcheck}, the flat range
+through $56$, and \eqref{eq:margin}. The row programs print progress;
+success means exit status zero, not the last printed radius. The upper
+axis argument ends the loop but is included in its last closed interval.
+The compact program reports \texttt{PASS oblate major <= 512} and the
+driver concludes with \texttt{PASS spheroid checks}.
+
+The comparisons are for the specified arguments only. Nonrecovering
+UBSan checks the executed signed arithmetic, shifts and divisions for
+undefined behavior. The enclosure directions, the coverage between nodes
+and the reduction from the spectral problem are mathematical parts of
+the proof, not conclusions of the sanitizer.
+
+The SHA-256 digests below identify the sources of the finite comparisons.
+They are not inputs to the computations.
+\begin{footnotesize}
+\begin{verbatim}
+3a2fc491e9848f22d9d6d1dcbe78cf3fd27e9a4c5d86f422a9c54a1df35624bb  phase.cpp
+1efe497eb50bea31d678fbe2c9922d39861a16d1ffec88e6cdffabdc30191749  rows.cpp
+a02c3f9d88e3300f5630371c3df0477611e126428da28854dcf73159151ceb99  obphase.cpp
+74467a58ab88b896d9d57b3c84e8da4f72e47ea086b928f98b15d63b6f9b9304  oblate.cpp
+600faea212e3f2f257d59bca069d12bdad2b5949962c18fc82164c9fcf7523bb  margins.py
+10ad5f39fafea63f2d9c63dfbedb58b131f9000b62b488c1dbc0cf0c49ecadb2  verify.sh
+\end{verbatim}
+\end{footnotesize}
+
+\clearpage
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+
+\bibitem{DS}
+G. Dai and Y. Sun,
+\emph{Pólya's conjecture for Neumann eigenvalues of annuli},
+preprint (2026), \arxiv{2610.05146}.
+
+\bibitem{FLPS}
+N. Filonov, M. Levitin, I. Polterovich and D. A. Sher,
+\emph{Pólya's conjecture for Euclidean balls},
+Invent. Math. \textbf{234} (2023), 129--169.
+\doi{10.1007/s00222-023-01198-1}; \arxiv{2203.07696}.
+
+\bibitem{FLPSN}
+N. Filonov, M. Levitin, I. Polterovich and D. A. Sher,
+\emph{Pólya's conjecture for higher-dimensional Neumann balls},
+preprint (2026), \arxiv{2607.29305}.
+
+\bibitem{LiBalls}
+Y. Li, \emph{Pólya's conjecture for the Neumann eigenvalues on Euclidean
+balls}, preprint (2026), \arxiv{2607.25958}.
+
+\bibitem{LiShells}
+Y. Li, \emph{Pólya's conjecture for Neumann eigenvalues of spherical
+shells}, preprint (2026), \arxiv{2610.31464}.
+
+\bibitem{DLMF}
+National Institute of Standards and Technology,
+\emph{Digital Library of Mathematical Functions}, Chapters 10, 14 and 30,
+\url{https://dlmf.nist.gov/}.
+
+\bibitem{Perreault}
+M. Perreault, \emph{Pólya's Conjecture for Three-Dimensional Oblate
+Spheroids: Certified Pillars, Compact Closure and a Lean 4 Assembly},
+Zenodo preprint, December 16, 2026. \doi{10.5281/zenodo.25262622}.
+
+\bibitem{Polya54}
+G. Pólya, \emph{Mathematics and Plausible Reasoning}, two volumes,
+Princeton University Press, Princeton, NJ, 1954.
+
+\bibitem{Polya61}
+G. Pólya, \emph{On the eigenvalues of vibrating membranes},
+Proc. London Math. Soc. (3) \textbf{11} (1961), 419--433.
+\doi{10.1112/plms/s3-11.1.419}.
+
+\end{thebibliography}
+\end{document}
