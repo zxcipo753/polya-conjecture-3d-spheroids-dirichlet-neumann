@@ -15,9 +15,9 @@
       "affiliations": []
     }
   ],
-  "description": "<p>We prove Pólya's conjecture for the Dirichlet and Neumann Laplacians on every three-dimensional ellipsoid of revolution, including the ball. For semiaxes A ≥ B ≥ C &gt; 0 with A = B or B = C, the Dirichlet eigenvalues satisfy λ<sub>k</sub> ≥ (9πk/(2ABC))<sup>2/3</sup> for k ≥ 1 and the Neumann eigenvalues satisfy μ<sub>k</sub> ≤ (9πk/(2ABC))<sup>2/3</sup> for k ≥ 0, with multiplicities and μ<sub>0</sub> = 0.</p><p>Separation at fixed frequency gives an angular action and a radial action whose enclosed area is a meridian integral. An exact lifted phase identity relates the angular index to the limiting radial phase. In the prolate case a one-sided variation bound controls horizontal summation without a convexity assumption. In the oblate case opposite parities are paired on one branch, and the phase improvement on the other branch is restricted to rows selected by the action. Integer and rational comparisons close the bounded parameter ranges and give uniform estimates under dilation.</p>",
+  "description": "<p>We prove Pólya's Neumann inequality for all three-dimensional prolate and oblate spheroids and give an independent proof of the Dirichlet inequality for both families. For semiaxes A ≥ B ≥ C &gt; 0 with A = B or B = C, the Dirichlet eigenvalues satisfy λ<sub>k</sub> ≥ (9πk/(2ABC))<sup>2/3</sup> for k ≥ 1 and the Neumann eigenvalues satisfy μ<sub>k</sub> ≤ (9πk/(2ABC))<sup>2/3</sup> for k ≥ 0, with multiplicities and μ<sub>0</sub> = 0.</p><p>Separation at fixed frequency gives an angular action and a radial action whose enclosed area is a meridian integral. An exact lifted Prüfer phase identity relates the angular index to the limiting radial phase. In the prolate case one-sided variation of the inverse slope controls horizontal summation without a convexity assumption. In the oblate case opposite parities are paired on one branch, and the phase improvement on the other branch is restricted to rows selected by the action. Integer and rational comparisons close the bounded parameter ranges and give uniform estimates under dilation without floating-point Airy enclosures or external spectral tables.</p>",
   "publication_date": "2026-12-17",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "MIT",
   "access_right": "open",
   "language": "eng",

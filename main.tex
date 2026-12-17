@@ -40,12 +40,13 @@
 \maketitle
 
 \begin{abstract}
-We prove both of Pólya's eigenvalue inequalities for every solid ellipsoid
-of revolution in three dimensions. The estimates hold at every index, with
-no restriction on the axis ratio. At fixed frequency we associate to each
-azimuthal order a planar region whose area is a meridian integral. An exact
-identity relates the angular action to the limiting phase of a radial
-solution continued beyond the boundary. For prolate spheroids we control
+We prove Pólya's Neumann inequality for all three-dimensional prolate and
+oblate spheroids. The same argument gives an independent proof of the
+Dirichlet inequality for both families. The estimates hold at every index,
+with no restriction on the axis ratio. At fixed frequency we associate to
+each azimuthal order a planar region whose area is a meridian integral. An
+exact identity relates the angular action to the limiting excess of the
+lifted Prüfer phase over the radial action. For prolate spheroids we control
 the error of horizontal summation by the one-sided variation of an inverse
 slope. For oblate spheroids we pair opposite parities on one branch of the
 action curve and shift only selected rows on the other. The proof is
@@ -99,20 +100,41 @@ both inequalities for disks and planar sectors. For higher-dimensional
 Neumann balls see the independent works of Li \cite{LiBalls} and of
 Filonov, Levitin, Polterovich and Sher \cite{FLPSN}. The radial boundary
 condition there depends on the dimension; a phase bound for ordinary Bessel
-zeros alone does not give the Neumann result. Related Neumann estimates for
-annuli and spherical shells were obtained by Dai and Sun \cite{DS} and by
-Li \cite{LiShells}. In particular, retaining the exact volume in a radial
-action integral is important when the geometry degenerates.
+zeros alone does not give the Neumann result.
 
-We acknowledge the independent contemporaneous computer-assisted proof
-by Michaël Perreault \cite{Perreault}, dated December 16, 2026, of the
-\emph{Dirichlet} inequality for all three-dimensional \emph{oblate}
-spheroids. The present proof treats all four families: prolate Dirichlet,
-prolate Neumann, oblate Dirichlet and oblate Neumann. It does not use that
-proof, a planar ellipse theorem, or any other unrefereed result as an input.
-In particular the ball is obtained here by a limit. The finite certificates
-use pure-integer C++17 programs and exact-rational Python arithmetic, with
-no input tables of spectra, special functions or precomputed enclosures.
+The annulus and shell problems also require estimates uniform in a shape
+parameter. For Dirichlet annuli, Filonov, Levitin, Polterovich and Sher
+\cite{FLPSA} combined bounds on differences of Bessel phases with
+trapezoidal floor sums. For Dirichlet spherical shells, Li \cite{LiDirShells}
+used variable shifts in a weighted lattice count. The corresponding
+Neumann results are due to Dai and Sun \cite{DS} for annuli and to Li
+\cite{LiShells} for spherical shells. A common issue is to retain the exact
+volume term when passing from a sum to an action integral, even as the
+geometry degenerates.
+
+Michaël Perreault stated both three-dimensional \emph{Dirichlet} results
+of Theorem~\ref{thm:main} earlier, for all axis ratios and all energies.
+His prolate preprint \cite{PerreaultP}, posted on December 9, 2026, and
+revised on December 11, uses a Langer--Airy reduction to bound phase
+errors. His four-dimensional prolate Dirichlet preprint
+\cite{PerreaultFour} also appeared on December 11, 2026. His
+three-dimensional oblate preprint \cite{PerreaultO} of December 16, 2026,
+treats the transition near the angular separatrix separately. Both
+three-dimensional arguments combine analytic estimates with certified
+counts on bounded parameter regions. We claim no priority for either
+Dirichlet result.
+
+To our knowledge, Theorem~\ref{thm:main} gives the first proofs of
+Pólya's \emph{Neumann} conjecture for all three-dimensional prolate
+spheroids and for all three-dimensional oblate spheroids. Our second
+contribution is a unified, self-contained proof of all four cases. An
+exact lifted Prüfer phase identity controls both radial zeros and stationary
+points. In the prolate case a one-sided variation bound for the inverse
+slope replaces a convexity assumption. All finite comparisons use integer
+arithmetic in C++17 and exact rational arithmetic in Python, with no
+floating-point Airy enclosures or external spectral tables. The proof
+does not rely on the spheroid preprints, a planar ellipse theorem or any
+other unrefereed result. The ball follows by continuity.
 
 \subsection{Geometry of the proof}
 
@@ -570,18 +592,41 @@ the derivative and the square.
 For clarity we derive the rational test for $K\mathcal L$. Put
 $v=\sqrt d/f$, $s_1=c/d$, $u=r/\sqrt{r^2+c}$, $y=1-u^2$,
 $Y_1=y+s_1u^2$ and $\delta_1=(1-v^2)s_1u^2/Y_1$.
-Thus $K/f=v^4s_1$. In the original variable
+Thus $K/f=v^4s_1$. Since $d\arc/dr=p/D$ and $p=\sqrt Q$, we have
+$G=Dp'/(2p^2)=DQ'/(4Q^{3/2})$. Here $Q=(r^2+c)(r^2+d)$, so with $z=(c+d)/2$
+we get $Q'=4r(r^2+z)$ and
 \begin{equation}\label{eq:leftG}
- G=\frac{r(r^2+f^2)(r^2+z)}{2Q^{3/2}},\qquad z=(c+d)/2.
+ G=\frac{r(r^2+f^2)(r^2+z)}{Q^{3/2}}
+  =\frac{rD}{2\sqrt Q}\left(\frac1{r^2+c}+\frac1{r^2+d}\right).
 \end{equation}
-Equivalently, for $x=r/\sqrt c$,
+For $x=r/\sqrt c$, substitute $D=f^2(1+v^2s_1x^2)$ and
+$Q=cd(1+x^2)(1+s_1x^2)$ in the last expression. Since
+$f^2/(c\sqrt d)=v/K$, this gives
 \[
  G=\frac{v}{2K}\frac{x(1+v^2s_1x^2)}{\sqrt{(1+x^2)(1+s_1x^2)}}
  \left(\frac1{1+x^2}+\frac{s_1}{1+s_1x^2}\right).
 \]
-In particular $KG=(v/2)u\sqrt{y/Y_1}(1-\delta_1)(Y_1+s_1)$ and
-$d\arc/du=K/(v\sqrt{Y_1}(1-\delta_1)y^{3/2})$. Differentiating and
-adding the square term yields
+Now $x=u/\sqrt y$, $1+s_1x^2=Y_1/y$ and
+$1+v^2s_1x^2=(1-\delta_1)Y_1/y$. Set $\Phi=u\sqrt{y/Y_1}$ and
+$\Psi=(1-\delta_1)(Y_1+s_1)$. Using $dr/du=\sqrt c\,y^{-3/2}$ gives
+\[
+ KG=\frac v2\Phi\Psi,\qquad
+ \arc_u=\frac{K}{v\sqrt{Y_1}(1-\delta_1)y^{3/2}} .
+\]
+With subscripts denoting differentiation in $u$, we have
+$u(Y_1)_u=2(Y_1-1)$ and $u(\delta_1)_u=2\delta_1/Y_1$. Hence
+\begin{align*}
+ \Phi_u+\Phi G\arc_u
+ &=\sqrt{\frac y{Y_1}}\left(1+\frac1{Y_1}-\frac1y+\frac{u^2(Y_1+s_1)}{2yY_1}\right)
+ =\frac12\sqrt{\frac y{Y_1}}\left(1+\frac1{Y_1}\right),\\
+ 2u\Psi_u&=4(1-\delta_1)(Y_1-1)-4\delta_1(1+s_1/Y_1).
+\end{align*}
+The product rule therefore gives the signed integrand
+\[
+ K(\dot G+G^2)\arc_u=(KG)_u+(KG)G\arc_u
+ =\frac v4\sqrt{\frac y{Y_1}}\left[(1+1/Y_1)\Psi+2u\Psi_u\right].
+\]
+Expanding the bracket and taking the positive part gives
 \begin{equation}\label{eq:loss}
  K\mathcal L=\frac v4\int_0^1\sqrt{\frac y{Y_1}}
  \left[(1-\delta_1)\left(5Y_1-3+s_1+\frac{s_1}{Y_1}\right)
@@ -1825,11 +1870,20 @@ $w+(1.05-2\delta)r_+$ and the upper integer estimate at $X=w/r_-$
 multiplied by $r_+$. Omit the latter if $r_-=0$. For Neumann use the
 larger of $w-2d r$ (take $r_+$ for $d>0$, $r_-$ otherwise) and the lower
 integer estimate at $X=w/r_+$ multiplied by $r_-$. Two units cover
-truncation in the linear estimates. In the upper integer estimate add
-$100$ in hundredths of a scaled unit to the truncated quotient in those
-units before the floor; in the lower one take the ceiling after flooring
-the quotient. These rules include a zero lower reciprocal without dividing
-by it.
+truncation in the linear estimates.
+
+Precisely, for $r_->0$ the Dirichlet computation in \texttt{rows.cpp} uses
+\[
+ q_-=\floor{Sw/r_-},\qquad N=100(q_-+1)+(5-200\delta)S,\qquad
+ 1+\floor{\frac{N}{100S}} .
+\]
+The added unit makes $(q_-+1)/S$ an upper bound on $w/r_-$. Since
+$N\ge-75S$, the count is nonnegative, but $N$ can be negative. To compute
+the floor exactly, the code subtracts one from the C++ quotient precisely
+when the signed remainder is negative. For Neumann it uses
+$q_+=\floor{Sw/r_+}$ and $\ceil{q_+/S-2d}$; adding $100S-1$ to the
+integer numerator $100q_+-200dS$ before division by $100S$ gives this
+ceiling, since the adjusted numerator is nonnegative.
 
 In Neumann order zero also take the maximum with Lemma~\ref{lem:small},
 using both the integer bound and $2/\pi-1/a$. For $b_-<16$ take, within
@@ -2000,11 +2054,12 @@ The function $D+m^2f^2/D$ is convex; for $m<f$ its maximum is at the
 right endpoint, and for $m\ge f$ the angular eigenvalue exceeds the
 left endpoint value $m^2+f^2$. A nonnegative potential here is not
 identically zero, so contributes no nonpositive direction. In both
-parities also use
+parities also use, with $x=1-\eta^2$,
 \[
- \lambda\ge\min_{0<x\le1}(m^2/x+f^2x)=
+ \lambda\ge\inf_{0<x\le1}(m^2/x+f^2x)=
  \begin{cases}2mf,&m\le f,\\m^2+f^2,&m>f.\end{cases}
 \]
+For $m=0$ the infimum is zero, approached as $x\downarrow0$.
 
 For an upper count cut after the first retained degree $l$ with
 $(l+2)(l+3)\ge\Lambda/U+f^2/2$. Drop the link and subtract $f^2/2$
@@ -2201,8 +2256,10 @@ $\rho_*<1$ before using the lower square root of $1-\rho_*$. The
 breakpoints $1/8,5/16$ are mesh boundaries; a strip meeting $.6$ need
 not use the optional improvement.
 \end{itemize}
-The maximum of the resulting rational upper errors, multiplied by $1000$
-and rounded up, is $-70727$, attained at strip $4032$ (zero-based).
+The program asserts that the maximum of the rational upper errors is at
+most $-70$, the bound used also in the near-oblate triaxial comparison.
+The maximum occurs at strip $4032$ (zero-based); multiplied by $1000$
+and rounded up, it is $-70727$.
 This proves the comparison in Proposition~\ref{prop:oblate} on the full
 continuum, not by interpolation between tested ratios.
 
@@ -2211,13 +2268,14 @@ continuum, not by interpolation between tested ratios.
 
 The accompanying \href{https://github.com/zxcipo753/polya-conjecture-3d-spheroids-dirichlet-neumann}{source repository}
 contains the six files in \texttt{verify/}. No input tables are required.
-From that directory run \texttt{sh verify.sh}. The driver sets the
-thread counts to one, unsets \texttt{PYTHONOPTIMIZE}, uses a fresh
+From the repository root run \texttt{sh verify/verify.sh}. The driver
+changes to its own directory, sets the thread counts to one, unsets
+\texttt{PYTHONOPTIMIZE}, uses a fresh
 temporary directory for executables, stops on error and removes those
 executables on exit. Use Clang with the signed 128-bit integer extension
 and the undefined-behavior sanitizer (UBSan), and Python with assertions
-enabled. The following is the computational sequence, writing executable
-names relative to their temporary directory for brevity:
+enabled. Here is the computational sequence within \texttt{verify/},
+omitting the temporary directory prefix on executable names:
 \begin{small}
 \begin{verbatim}
 set -eu
@@ -2225,8 +2283,8 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 export VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
 unset PYTHONOPTIMIZE
 for src in phase rows obphase; do
-  clang++ -O2 -std=c++17 -Wall -Wextra -fsanitize=undefined \
-    -fno-sanitize-recover=all "$src.cpp" -o "$src"
+  clang++ -O2 -std=c++17 -Wall -Wextra -Wformat \
+    -fsanitize=undefined -fno-sanitize-recover=all "$src.cpp" -o "$src"
 done
 for mode in 0 1 2; do ./phase "$mode" 24; done
 ./obphase 0 175 325 400
@@ -2234,8 +2292,8 @@ python3 margins.py
 ./rows D 256 2 40 18
 ./rows N 256 2 48 18
 ./rows B 512 48 96 15
-clang++ -DMESH=4 -O3 -std=c++17 -Wall -Wextra -fsanitize=undefined \
-  -fno-sanitize-recover=all oblate.cpp -o oblate
+clang++ -DMESH=4 -O3 -std=c++17 -Wall -Wextra -Wformat \
+  -fsanitize=undefined -fno-sanitize-recover=all oblate.cpp -o oblate
 ./oblate 512 8
 printf '%s\n' 'PASS spheroid checks'
 \end{verbatim}
@@ -2259,12 +2317,12 @@ The SHA-256 digests below identify the sources of the finite comparisons.
 They are not inputs to the computations.
 \begin{footnotesize}
 \begin{verbatim}
-3a2fc491e9848f22d9d6d1dcbe78cf3fd27e9a4c5d86f422a9c54a1df35624bb  phase.cpp
-1efe497eb50bea31d678fbe2c9922d39861a16d1ffec88e6cdffabdc30191749  rows.cpp
-a02c3f9d88e3300f5630371c3df0477611e126428da28854dcf73159151ceb99  obphase.cpp
-74467a58ab88b896d9d57b3c84e8da4f72e47ea086b928f98b15d63b6f9b9304  oblate.cpp
-600faea212e3f2f257d59bca069d12bdad2b5949962c18fc82164c9fcf7523bb  margins.py
-10ad5f39fafea63f2d9c63dfbedb58b131f9000b62b488c1dbc0cf0c49ecadb2  verify.sh
+9ccdc6a8a36fa408b5262f0ddf71ac87499d703e86235bda64809305fa384c42  phase.cpp
+559bcd496a5d98571afa9544da5b41f09ea6dcd7f6890c593a6095ea3e1134fe  rows.cpp
+92e2e103c9de1b698d983b6c859ebc93d94cf92c4b45e3b487240d5f6f688155  obphase.cpp
+611e3b740b97c8766121839fbeebcddddb729d5b282a4683b4591994d6a9272b  oblate.cpp
+886ac6921b6e4c688928ee411211dcaf838899bf9d482944ed0ac1f8e7cb1f51  margins.py
+6f1eabcc9fd1b17251ae2947ad17bc3d79d2511e414557b077011e27060b6c49  verify.sh
 \end{verbatim}
 \end{footnotesize}
 
@@ -2285,6 +2343,12 @@ N. Filonov, M. Levitin, I. Polterovich and D. A. Sher,
 Invent. Math. \textbf{234} (2023), 129--169.
 \doi{10.1007/s00222-023-01198-1}; \arxiv{2203.07696}.
 
+\bibitem{FLPSA}
+N. Filonov, M. Levitin, I. Polterovich and D. A. Sher,
+\emph{Pólya's conjecture for Dirichlet eigenvalues of annuli},
+J. Lond. Math. Soc. (2) \textbf{113} (2026), no.~2, e70425.
+\doi{10.1112/jlms.70425}; \arxiv{2505.21737}.
+
 \bibitem{FLPSN}
 N. Filonov, M. Levitin, I. Polterovich and D. A. Sher,
 \emph{Pólya's conjecture for higher-dimensional Neumann balls},
@@ -2293,6 +2357,10 @@ preprint (2026), \arxiv{2607.29305}.
 \bibitem{LiBalls}
 Y. Li, \emph{Pólya's conjecture for the Neumann eigenvalues on Euclidean
 balls}, preprint (2026), \arxiv{2607.25958}.
+
+\bibitem{LiDirShells}
+Y. Li, \emph{Pólya's conjecture for Dirichlet eigenvalues of spherical
+shells and Aharonov--Bohm annuli}, preprint (2026), \arxiv{2610.27707}.
 
 \bibitem{LiShells}
 Y. Li, \emph{Pólya's conjecture for Neumann eigenvalues of spherical
@@ -2303,8 +2371,18 @@ National Institute of Standards and Technology,
 \emph{Digital Library of Mathematical Functions}, Chapters 10, 14 and 30,
 \url{https://dlmf.nist.gov/}.
 
-\bibitem{Perreault}
-M. Perreault, \emph{Pólya's Conjecture for Three-Dimensional Oblate
+\bibitem{PerreaultP}
+Michaël Perreault, \emph{Pólya's Conjecture for the Dirichlet Laplacian
+on Three-Dimensional Prolate Spheroids}, Zenodo preprint, December 9, 2026,
+revised December 11, 2026. \mbox{\doi{10.5281/zenodo.25026359}}.
+
+\bibitem{PerreaultFour}
+Michaël Perreault, \emph{Pólya's Conjecture for the Dirichlet Laplacian
+on Four-Dimensional Prolate Spheroids}, Zenodo preprint, December 11, 2026.
+\doi{10.5281/zenodo.25105974}.
+
+\bibitem{PerreaultO}
+Michaël Perreault, \emph{Pólya's Conjecture for Three-Dimensional Oblate
 Spheroids: Certified Pillars, Compact Closure and a Lean 4 Assembly},
 Zenodo preprint, December 16, 2026. \doi{10.5281/zenodo.25262622}.
 

@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <cassert>
+#include <cinttypes>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
@@ -191,7 +192,8 @@ bool strip(Int left,Int right,const Counts& small,const Counts& large,Int cap,co
                 ++needed;
                 return strip(left,middle,small,mid,cap,sphere) && strip(middle,right,mid,large,cap,sphere);
             }
-            std::printf("FAIL f=%lld b=%lld D=%lld N=%lld goodD=%d goodN=%d\n",left,node,dn,nn,goodD,goodN);
+            std::printf("FAIL f=%" PRId64 " b=%" PRId64 " D=%" PRId64 " N=%" PRId64
+                        " goodD=%d goodN=%d\n",left,node,dn,nn,goodD,goodN);
             return false;
         }
     }
@@ -214,9 +216,9 @@ int main(int argc,char** argv) {
         if (!strip(left,left+step,small,large,size*size,sphere)) return 1;
         small=std::move(large);
         if ((left+step)%(grid*10)==0) {
-            std::printf("through %lld evaluated %lld\n",(left+step)/grid,needed);
+            std::printf("through %" PRId64 " evaluated %" PRId64 "\n",(left+step)/grid,needed);
             std::fflush(stdout);
         }
     }
-    std::printf("PASS oblate major <= %lld\n",size/grid);
+    std::printf("PASS oblate major <= %" PRId64 "\n",size/grid);
 }

@@ -151,7 +151,7 @@ def verify():
     steps=8192
     maximum,at=max((check(index,steps),index) for index in range(steps))
     print('largest upper error times 1000 (rounded up)',-((-maximum*1000)//1),'at strip',at)
-    assert maximum<=0
+    assert maximum<=-70,(at,maximum)
     print('PASS oblate margins through all ratios')
 
 left_phase()

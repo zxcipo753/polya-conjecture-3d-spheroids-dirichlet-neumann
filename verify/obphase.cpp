@@ -1,3 +1,4 @@
+#include <cinttypes>
 #define PHASE_LIBRARY
 #include "phase.cpp"
 
@@ -114,7 +115,11 @@ bool check(Box box,int depth) {
         }
     }
     if (!depth) {
-        std::printf("FAIL %d attempts %d: %lld %lld %lld to %lld %lld %lld phases %lld %lld\n",count,attempts,first.lo,tube.lo,last.lo,first.hi,tube.hi,last.hi,result.lo*1000/pi,result.hi*1000/pi);
+        std::printf("FAIL %d attempts %d: %" PRId64 " %" PRId64 " %" PRId64
+                    " to %" PRId64 " %" PRId64 " %" PRId64
+                    " phases %" PRId64 " %" PRId64 "\n",
+                    count,attempts,first.lo,tube.lo,last.lo,first.hi,tube.hi,last.hi,
+                    result.lo*1000/pi,result.hi*1000/pi);
         return false;
     }
     Range* split=&tube;

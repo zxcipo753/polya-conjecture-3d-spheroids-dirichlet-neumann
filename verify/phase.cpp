@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <cinttypes>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
@@ -172,7 +173,11 @@ bool verify(Box box, int mode, int depth) {
     if (first.hi-first.lo > split->hi-split->lo) split = &first;
     if (mode != 1 && last.hi-last.lo > split->hi-split->lo) split = &last;
     if (depth >= limit || split->hi <= split->lo+1) {
-        std::printf("FAIL %d %d mode %d: %lld %lld %lld to %lld %lld %lld  phase %lld %lld per mille\n",count,attempts,mode,first.lo, tube.lo,last.lo, first.hi,tube.hi,last.hi,1000*result.lo/pi,1000*result.hi/pi);
+        std::printf("FAIL %d %d mode %d: %" PRId64 " %" PRId64 " %" PRId64
+                    " to %" PRId64 " %" PRId64 " %" PRId64
+                    "  phase %" PRId64 " %" PRId64 " per mille\n",
+                    count,attempts,mode,first.lo,tube.lo,last.lo,first.hi,tube.hi,last.hi,
+                    1000*result.lo/pi,1000*result.hi/pi);
         return false;
     }
     Int mid = (split->hi+split->lo)/2, end = split->hi;

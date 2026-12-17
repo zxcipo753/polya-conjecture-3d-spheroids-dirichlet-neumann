@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <cinttypes>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
@@ -156,7 +157,9 @@ Int check(Cell cell,const Mesh& grid,bool upper) {
             if (upper) {
                 gain+=2;
                 if (reciprocal_min) {
-                    Int number=(100*divq(width,reciprocal_min)+100+(5-2*shift)*unit)/(100*unit)+1;
+                    Int numerator=100*divq(width,reciprocal_min)+100+(5-2*shift)*unit;
+                    constexpr Int denominator=100*unit;
+                    Int number=1+numerator/denominator-(numerator%denominator<0);
                     gain=std::min(gain,number*reciprocal_max);
                 }
             } else {
@@ -180,7 +183,9 @@ bool split(Cell cell,const Mesh& grid,bool upper,int depth) {
     Int gap=check(cell,grid,upper);
     if (gap>=0) return true;
     if (!depth) {
-        std::printf("FAIL %s b=%lld:%lld v=%lld:%lld gap=%lld tested=%lld\n",upper?"D":"N",cell.small,cell.large,cell.left,cell.right,gap,tested);
+        std::printf("FAIL %s b=%" PRId64 ":%" PRId64 " v=%" PRId64 ":%" PRId64
+                    " gap=%" PRId64 " tested=%" PRId64 "\n",
+                    upper?"D":"N",cell.small,cell.large,cell.left,cell.right,gap,tested);
         return false;
     }
     Cell left=cell,right=cell;
@@ -199,7 +204,7 @@ int main(int argc,char** argv) {
     for (int axis=std::atoi(argv[3]); axis<end; ++axis) {
         if (!split({axis*unit,(axis+1)*unit,0,unit},grid,upper,std::atoi(argv[5]))) return 1;
         if (axis<12 || axis%5==4) {
-            std::printf("%s through %d cells %lld\n",upper?"D":"N",axis+1,tested);
+            std::printf("%s through %d cells %" PRId64 "\n",upper?"D":"N",axis+1,tested);
             std::fflush(stdout);
         }
     }
